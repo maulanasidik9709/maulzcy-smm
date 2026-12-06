@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saldo & Profil Akun - MAULZCY SOSMED</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #07070c;
+            --surface: #10101a;
+            --card: #161624;
+            --border: #25253a;
+            --accent: #ff2e55;
+            --accent-2: #7c3aed;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body {
+            background: radial-gradient(circle at top right, #1b0d2e 0%, var(--bg) 55%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        header {
+            background: rgba(7, 7, 12, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-btn {
+            text-decoration: none;
+            color: var(--text);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-color: transparent;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 22px 16px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .saldo-hero {
+            background: linear-gradient(135deg, rgba(255,46,85,0.2), rgba(124,58,237,0.22));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .saldo-big { font-size: 28px; font-weight: 800; color: #34d399; }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #0b0b13;
+            color: var(--text);
+            font-size: 13px;
+        }
+        .btn-save {
+            margin-top: 14px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+        th, td { border: 1px solid var(--border); padding: 9px; text-align: left; }
+        th { background: var(--card); color: #f9a8d4; }
+        .admin-saldo-box {
+            display: none;
+            background: #140f24;
+            border: 1.5px solid #a855f7;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .admin-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-add { background: #10b981; color: #fff; border: none; padding: 9px 12px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+        .btn-del { background: #ef4444; color: #fff; border: none; padding: 9px 12px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong><i class="fa-solid fa-wallet"></i> SALDO &amp; PROFIL — MAULZCY SOSMED</strong>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn"><i class="fa-solid fa-house"></i> Beranda</a>
+            <a href="saldo.html" class="nav-btn active"><i class="fa-solid fa-wallet"></i> Saldo &amp; Profil</a>
+            <a href="deposit.html" class="nav-btn"><i class="fa-solid fa-circle-plus"></i> Deposit</a>
+            <a href="riwayat.html" class="nav-btn"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+            <button type="button" class="nav-btn" onclick="logoutAccount()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card saldo-hero">
+            <div>
+                <div style="font-size: 12px; color: var(--muted);">Sisa Saldo Aktif (<span id="roleTag">MEMBER</span>)</div>
+                <div class="saldo-big" id="saldoDisplay">Rp 0</div>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 4px;" id="uidInfo">ID Akun: -</div>
+            </div>
+            <a href="deposit.html" class="nav-btn active"><i class="fa-solid fa-circle-plus"></i> Deposit Saldo</a>
+        </div>
+
+        <section class="admin-saldo-box" id="adminSaldoPanel">
+            <h3 style="color: #e9d5ff; font-size: 15px;"><i class="fa-solid fa-user-shield"></i> Panel Admin / Developer: Kelola Saldo User</h3>
+            <div class="admin-controls">
+                <select id="adminUserSelect"></select>
+                <input type="number" id="adminSaldoNominal" value="10000" min="1" placeholder="Nominal (Rp)">
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-add" onclick="adjustUserSaldo('add')">+ Tambah</button>
+                    <button type="button" class="btn-del" onclick="adjustUserSaldo('remove')">- Hapus</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="card">
+            <h3 style="margin-bottom: 8px; font-size: 15px;"><i class="fa-solid fa-user"></i> Profil Akun</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="profUsername">
+                </div>
+                <div class="form-group">
+                    <label>Email / Gmail</label>
+                    <input type="email" id="profEmail" readonly style="opacity:0.75;">
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" id="profWA">
+                </div>
+            </div>
+            <button type="button" class="btn-save" onclick="saveProfile()"><i class="fa-solid fa-floppy-disk"></i> Simpan Profil</button>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 6px; font-size: 15px;"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Order Terbaru</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Order</th>
+                            <th>Layanan</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riwayatBody">
+                        <tr><td colspan="4" style="text-align:center;color:#9ca3af;">Memuat riwayat...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getDatabase, ref, onValue, update, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB9mUuK5Wyw2DCrtbqN9PoToQ4SdQ5WZvc",
+            authDomain: "maulz-store.firebaseapp.com",
+            databaseURL: "https://maulz-store-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "maulz-store",
+            storageBucket: "maulz-store.firebasestorage.app",
+            messagingSenderId: "327863876548",
+            appId: "1:327863876548:web:4efadf1f8ad9f06a3b0291"
+        };
+
+        const DEVELOPER_EMAILS = ["admin@maulzcy.com", "maulzboys@gmail.com"];
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        let currentUid = null;
+        let isStaff = false;
+        let userData = { username: "Member", email: "", whatsapp: "", role: "member", saldo: 0 };
+        let usersList = [];
+
+        const formatRp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
+
+        function renderAll() {
+            document.getElementById("saldoDisplay").textContent = formatRp(userData.saldo);
+            document.getElementById("roleTag").textContent = (userData.role || "member").toUpperCase();
+            document.getElementById("uidInfo").textContent = `ID Akun: ${currentUid || "-"}`;
+            document.getElementById("profUsername").value = userData.username || "";
+            document.getElementById("profEmail").value = userData.email || "";
+            document.getElementById("profWA").value = userData.whatsapp || "";
+
+            const adminPanel = document.getElementById("adminSaldoPanel");
+            adminPanel.style.display = isStaff ? "block" : "none";
+            if (isStaff) {
+                const sel = document.getElementById("adminUserSelect");
+                sel.innerHTML = usersList.map(u =>
+                    `<option value="${u.uid}">${u.username || "User"} (${u.email || "-"}) — ${formatRp(u.saldo)}</option>`
+                ).join("");
+            }
+        }
+
+        window.saveProfile = async function() {
+            if (!currentUid) return;
+            const nextUsername = document.getElementById("profUsername").value.trim() || "Member";
+            const nextWa = document.getElementById("profWA").value.trim();
+            await update(ref(db, `users/${currentUid}`), {
+                username: nextUsername,
+                whatsapp: nextWa
+            });
+            alert("Profil berhasil disimpan.");
+        };
+
+        window.adjustUserSaldo = async function(mode) {
+            if (!isStaff) return;
+            const targetUid = document.getElementById("adminUserSelect").value;
+            const amt = parseInt(document.getElementById("adminSaldoNominal").value, 10) || 0;
+            if (!targetUid || amt <= 0) return alert("Pilih user dan masukkan nominal valid.");
+
+            const isAdd = mode === "add";
+            const uRef = ref(db, `users/${targetUid}`);
+            const snap = await get(uRef);
+            if (!snap.exists()) return;
+            const val = snap.val();
+            const cur = Number(val.saldo) || 0;
+            const next = isAdd ? cur + amt : Math.max(0, cur - amt);
+            await update(uRef, { saldo: next });
+            alert("Saldo user berhasil diperbarui.");
+        };
+
+        window.logoutAccount = async function() {
+            await signOut(auth);
+            window.location.href = "login.html";
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+            currentUid = user.uid;
+
+            onValue(ref(db, `users/${user.uid}`), (snap) => {
+                const v = snap.val() || {};
+                const isDevEmail = DEVELOPER_EMAILS.includes((user.email || "").toLowerCase());
+                const roleVal = isDevEmail ? "developer" : (v.role || "member");
+                isStaff = roleVal === "admin" || roleVal === "developer";
+                userData = {
+                    username: v.username || user.email.split("@")[0],
+                    email: user.email || v.email || "",
+                    whatsapp: v.whatsapp || "",
+                    role: roleVal,
+                    saldo: Number(v.saldo) || 0
+                };
+                if (isStaff) {
+                    onValue(ref(db, "users"), (allSnap) => {
+                        const arr = [];
+                        if (allSnap.exists()) {
+                            Object.entries(allSnap.val()).forEach(([uid, u]) => arr.push({ uid, ...u }));
+                        }
+                        usersList = arr;
+                        renderAll();
+                    }, () => {});
+                } else {
+                    renderAll();
+                }
+            }, () => {});
+
+            onValue(ref(db, `orders/${user.uid}`), (snap) => {
+                const tbody = document.getElementById("riwayatBody");
+                if (!snap.exists()) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#9ca3af;">Belum ada riwayat order.</td></tr>`;
+                    return;
+                }
+                const rows = Object.values(snap.val())
+                    .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+                    .slice(0, 15);
+                tbody.innerHTML = rows.map(o =>
+                    `<tr><td>${o.orderId || "-"}</td><td>${o.service || "-"}</td><td><strong>${formatRp(o.total)}</strong></td><td>${o.status || "pending"}</td></tr>`
+                ).join("");
+            }, () => {});
+        });
+    </script>
+</body>
+</html>

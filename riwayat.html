@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History Order</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #1b0d2e 0%, #07070c 60%);
+      color: #f3f4f6; min-height: 100vh; padding: 16px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0 20px; border-bottom: 1px solid #25253a; margin-bottom: 20px;
+    }
+    .topbar a { color: #f3f4f6; text-decoration: none; font-size: 13px; }
+    .card {
+      background: #10101a; border: 1px solid #25253a; border-radius: 16px;
+      padding: 20px; margin-bottom: 16px;
+    }
+    .legend {
+      background: #161624; border: 1px solid #25253a; border-radius: 12px;
+      padding: 12px 14px; font-size: 12px; color: #d1d5db; line-height: 1.65; margin-bottom: 14px;
+    }
+    .order-item {
+      background: #161624; border: 1px solid #25253a; border-radius: 12px;
+      padding: 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .order-item:last-child { margin-bottom: 0; }
+    .st-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .st-pending { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+    .st-succes { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+    .st-error { background: rgba(248, 113, 113, 0.18); color: #f87171; }
+    .staff-select {
+      background: #0b0b13; border: 1px solid #3b3b5c; color: #fff;
+      padding: 6px 8px; border-radius: 8px; font-size: 12px; margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Beranda</a>
+      <strong>History / Riwayat Order</strong>
+      <a href="deposit.html">Deposit</a>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:16px; margin-bottom:10px;"><i class="fa-solid fa-clock-rotate-left" style="color:#ff2e55;"></i> Daftar History Order</h3>
+      <div class="legend">
+        <div><strong style="color:#fbbf24;">pending</strong> : Masih dalam tahap proses owner.</div>
+        <div><strong style="color:#34d399;">succes</strong> : Orderan sudah berhasil.</div>
+        <div><strong style="color:#f87171;">error</strong> : Username salah dan akan otomatis refund (untuk pembayaran saldo).</div>
+      </div>
+      <div id="riwayatOrderList" style="font-size:12px; color:#9ca3af;">Memuat history order...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, get, onValue, update, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9mUuK5Wyw2DCrtbqN9PoToQ4SdQ5WZvc",
+      authDomain: "maulz-store.firebaseapp.com",
+      databaseURL: "https://maulz-store-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulz-store",
+      storageBucket: "maulz-store.firebasestorage.app",
+      messagingSenderId: "327863876548",
+      appId: "1:327863876548:web:4efadf1f8ad9f06a3b0291"
+    };
+
+    const VALID_ORDER_STATUSES = ["pending", "succes", "error"];
+    const DEVELOPER_EMAILS = ["admin@maulzcy.com", "maulzboys@gmail.com"];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let currentUser = null;
+    let isStaff = false;
+
+    const formatRp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
+
+    function normalizeStatus(st) {
+      const s = String(st || "pending").toLowerCase();
+      if (s === "succes" || s === "success" || s === "selesai") return "succes";
+      if (s === "error" || s === "gagal") return "error";
+      return "pending";
+    }
+
+    function statusNote(st, refunded) {
+      if (st === "succes") return "Orderan sudah berhasil";
+      if (st === "error") return refunded ? "Username salah • otomatis refund saldo" : "Username salah • otomatis refund";
+      return "Masih tahap proses owner";
+    }
+
+    window.updateOrderStatus = async (ownerUid, orderKey, nextStatus) => {
+      if (!currentUser || !isStaff) {
+        alert("Akses ditolak! Hanya admin atau developer yang dapat mengubah status order.");
+        return;
+      }
+      if (!VALID_ORDER_STATUSES.includes(nextStatus)) return;
+
+      const orderRef = ref(db, `orders/${ownerUid}/${orderKey}`);
+      const snap = await get(orderRef);
+      if (!snap.exists()) return;
+      const ord = snap.val();
+
+      let didRefund = Boolean(ord.refunded);
+      if (nextStatus === "error" && ord.method === "Saldo Akun" && !ord.refunded) {
+        const refundAmt = Number(ord.total || 0);
+        await runTransaction(ref(db, `users/${ownerUid}/saldo`), (cur) => Number(cur || 0) + refundAmt);
+        didRefund = true;
+      }
+
+      await update(orderRef, {
+        status: nextStatus,
+        refunded: didRefund,
+        updatedAt: new Date().toISOString(),
+        updatedBy: currentUser.email
+      });
+    };
+
+    function renderList(rows) {
+      const el = document.getElementById("riwayatOrderList");
+      if (!rows.length) {
+        el.innerHTML = "Belum ada history order.";
+        return;
+      }
+      el.innerHTML = rows.map(o => {
+        const st = normalizeStatus(o.status);
+        const bonusText = o.bonusQty ? ` (+bonus ${Number(o.bonusQty).toLocaleString("id-ID")} ${o.unit || ""})` : "";
+        return `
+          <div class="order-item">
+            <div>
+              <div style="font-weight:700; color:#fff; font-size:13px;">
+                ID Order: <span style="color:#f472b6;">${o.orderId || "-"}</span> • ${o.service || "-"}
+              </div>
+              <div style="color:#34d399; font-weight:700; font-size:13px; margin-top:2px;">
+                Harga Order: ${formatRp(o.total)}
+              </div>
+              <div style="color:#9ca3af; font-size:11px; margin-top:3px;">
+                Qty: ${Number(o.qty || 0).toLocaleString("id-ID")} ${o.unit || ""}${bonusText} • Target: ${o.target || "-"} • ${o.method || "-"}
+                ${isStaff && o.userEmail ? ` • Akun: ${o.userEmail}` : ""}
+              </div>
+              <div style="color:#e5e7eb; font-size:12px; margin-top:4px;">
+                Status Info: ${statusNote(st, Boolean(o.refunded))}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="st-badge st-${st}">${st}</span>
+              ${isStaff ? `
+                <div>
+                  <select class="staff-select" onchange="updateOrderStatus('${o.ownerUid}', '${o.orderKey}', this.value)">
+                    <option value="pending" ${st === "pending" ? "selected" : ""}>pending</option>
+                    <option value="succes" ${st === "succes" ? "selected" : ""}>succes</option>
+                    <option value="error" ${st === "error" ? "selected" : ""}>error (auto refund)</option>
+                  </select>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        alert("Silakan login terlebih dahulu untuk melihat history order.");
+        window.location.href = "login.html";
+        return;
+      }
+      currentUser = user;
+      const roleSnap = await get(ref(db, `users/${user.uid}/role`));
+      const roleVal = roleSnap.val();
+      isStaff = roleVal === "developer" || roleVal === "admin" || DEVELOPER_EMAILS.includes((user.email || "").toLowerCase());
+
+      if (isStaff) {
+        onValue(ref(db, "orders"), (snap) => {
+          if (!snap.exists()) return renderList([]);
+          const rows = [];
+          Object.entries(snap.val()).forEach(([ownerUid, userOrders]) => {
+            Object.entries(userOrders).forEach(([orderKey, ord]) => {
+              rows.push({ ownerUid, orderKey, ...ord });
+            });
+          });
+          rows.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          renderList(rows);
+        }, () => {});
+      } else {
+        onValue(ref(db, `orders/${user.uid}`), (snap) => {
+          if (!snap.exists()) return renderList([]);
+          const rows = Object.entries(snap.val())
+            .map(([orderKey, ord]) => ({ ownerUid: user.uid, orderKey, ...ord }))
+            .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          renderList(rows);
+        }, () => {});
+      }
+    });
+  </script>
+</body>
+</html>

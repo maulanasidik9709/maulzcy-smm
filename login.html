@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Daftar - MAULZCY SOSMED</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1d0e33 0%, #07070c 60%);
+      color: #f3f4f6; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+    }
+    .auth-card {
+      width: 100%; max-width: 410px; background: #10101a; border: 1px solid #25253a;
+      border-radius: 18px; padding: 26px; box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+    .logo { text-align: center; margin-bottom: 20px; }
+    .logo h1 { font-size: 20px; font-weight: 800; color: #fff; }
+    .logo p { font-size: 12px; color: #9ca3af; }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; background: #161624;
+      padding: 4px; border-radius: 12px; margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 10px; border: none; background: transparent; color: #9ca3af;
+      font-weight: 600; font-size: 13px; border-radius: 9px; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #ff2e55, #7c3aed); color: #fff; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 13px; background: #161624; border: 1px solid #25253a;
+      border-radius: 10px; color: #fff; font-size: 13px; outline: none;
+    }
+    .form-group input:focus { border-color: #ff2e55; }
+    .btn-submit {
+      width: 100%; padding: 12px; border: none; border-radius: 11px;
+      background: linear-gradient(135deg, #ff2e55, #d91b42); color: #fff;
+      font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 6px;
+    }
+    .back-link {
+      display: block; text-align: center; margin-top: 16px; font-size: 12px;
+      color: #9ca3af; text-decoration: none;
+    }
+    .back-link:hover { color: #ff2e55; }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="logo">
+      <h1>MAULZCY SOSMED</h1>
+      <p>Silakan Login atau Daftar terlebih dahulu sebelum melakukan order</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Login Akun</button>
+      <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Daftar Baru</button>
+    </div>
+
+    <!-- Form Login -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required placeholder="nama@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required placeholder="Masukkan password" />
+      </div>
+      <button type="submit" class="btn-submit">Masuk Sekarang</button>
+    </form>
+
+    <!-- Form Register -->
+    <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="regUsername" required placeholder="Contoh: maulzcy_user" />
+      </div>
+      <div class="form-group">
+        <label>Nomor WhatsApp</label>
+        <input type="tel" id="regWa" required placeholder="0896xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" required placeholder="nama@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Password (Minimal 6 karakter)</label>
+        <input type="password" id="regPassword" minlength="6" required placeholder="Buat password" />
+      </div>
+      <button type="submit" class="btn-submit">Daftar & Masuk</button>
+    </form>
+
+    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Kembali ke Pricelist</a>
+  </div>
+
+  <script>
+    function switchTab(mode) {
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("loginForm").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("registerForm").style.display = mode === "register" ? "block" : "none";
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9mUuK5Wyw2DCrtbqN9PoToQ4SdQ5WZvc",
+      authDomain: "maulz-store.firebaseapp.com",
+      databaseURL: "https://maulz-store-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulz-store",
+      storageBucket: "maulz-store.firebasestorage.app",
+      messagingSenderId: "327863876548",
+      appId: "1:327863876548:web:4efadf1f8ad9f06a3b0291"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        alert("Login berhasil! Selamat berbelanja.");
+        window.location.href = "index.html";
+      } catch (err) {
+        alert("Gagal login: " + err.message);
+      }
+    };
+
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("regUsername").value.trim();
+      const wa = document.getElementById("regWa").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPassword").value;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const isDevAccount = ["admin@maulzcy.com", "maulzboys@gmail.com"].includes(email.toLowerCase());
+        await set(ref(db, `users/${cred.user.uid}`), {
+          username,
+          whatsapp: wa,
+          email,
+          saldo: 0,
+          role: isDevAccount ? "developer" : "member",
+          createdAt: new Date().toISOString()
+        });
+        await runTransaction(ref(db, "stats/totalUsers"), (cur) => (cur || 1482) + 1);
+        alert("Pendaftaran berhasil! Akun Anda siap digunakan untuk order.");
+        window.location.href = "index.html";
+      } catch (err) {
+        alert("Gagal mendaftar: " + err.message);
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaulzCy Store - Pusat Suntik Sosmed Terpercaya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    (function () {
+      // Cegah error skrip injeksi eksternal WebView / Android content:// (seperti getContext / jserror)
+      window.addEventListener("error", function (ev) {
+        var msg = String((ev && ev.message) || "");
+        var src = String((ev && ev.filename) || "");
+        if (
+          msg.indexOf("getContext") !== -1 ||
+          msg.indexOf("t`content") !== -1 ||
+          src.indexOf("fileprovider") !== -1
+        ) {
+          ev.preventDefault();
+          return true;
+        }
+      }, true);
+
+      window.addEventListener("unhandledrejection", function (ev) {
+        var reason = String((ev && ev.reason && (ev.reason.message || ev.reason)) || "");
+        if (reason.indexOf("getContext") !== -1 || reason.indexOf("t`content") !== -1) {
+          ev.preventDefault();
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #07070c;
+      --card: #10101a;
+      --card-2: #161624;
+      --border: #25253a;
+      --accent: #ff2e55;
+      --accent-2: #7c3aed;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #1b0d2e 0%, var(--bg) 45%, #050508 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    /* Pemberitahuan Awal Tampilan */
+    .welcome-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(5, 5, 10, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+    }
+    .welcome-backdrop.active { display: grid; }
+    .welcome-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(155deg, rgba(24, 16, 42, 0.96), rgba(13, 13, 24, 0.98));
+      border: 1px solid rgba(255, 46, 147, 0.45);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(124, 58, 237, 0.25);
+      text-align: center;
+    }
+    .welcome-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.25), rgba(124, 58, 237, 0.25));
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      color: #fbcfe8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .welcome-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; color: #fff; }
+    .welcome-perks {
+      text-align: left;
+      background: rgba(10, 10, 18, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+    .welcome-perk-item { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
+    .welcome-perk-item i { color: #34d399; margin-top: 2px; font-size: 14px; }
+
+    /* Notifikasi K-Pop Atas dengan Background Transparan */
+    .kpop-top-notice {
+      position: relative;
+      z-index: 95;
+      background: linear-gradient(90deg, rgba(255, 46, 147, 0.24), rgba(139, 92, 246, 0.24), rgba(56, 189, 248, 0.22));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 110, 180, 0.38);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kpop-chip {
+      background: linear-gradient(135deg, #ff2e93, #a855f7);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(255, 46, 147, 0.5);
+    }
+    .kpop-msg { font-size: 12px; color: #fdf2f8; line-height: 1.4; }
+    .kpop-msg strong { color: #f9a8d4; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 7, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+      box-shadow: 0 0 18px rgba(255, 46, 85, 0.45);
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { font-size: 11px; color: var(--accent); display: block; font-weight: 600; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .saldo-pill {
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px; color: #34d399;
+    }
+    .hamburger {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    }
+    .hamburger span { width: 20px; height: 2px; background: #fff; border-radius: 2px; transition: 0.3s; }
+
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200;
+      display: none; justify-content: flex-end;
+    }
+    .drawer-overlay.active { display: flex; }
+    .drawer {
+      width: 285px; background: #0d0d16; border-left: 1px solid var(--border);
+      height: 100%; padding: 22px 18px; display: flex; flex-direction: column; gap: 8px;
+      animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .drawer a, .drawer button.menu-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 14px;
+      text-decoration: none; display: flex; align-items: center; gap: 12px; cursor: pointer;
+      transition: 0.2s;
+    }
+    .drawer a:hover, .drawer button.menu-btn:hover { background: var(--card-2); color: var(--accent); }
+    .drawer a i, .drawer button.menu-btn i { width: 20px; text-align: center; color: var(--accent); }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
+
+    .protocol-warning {
+      display: none;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,46,85,0.14), rgba(124,58,237,0.14));
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .hero h2 { font-size: 22px; font-weight: 800; }
+    .hero p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; color: #e5e7eb;
+    }
+    .badge i { color: var(--accent); margin-right: 5px; }
+
+    /* Box Claim Gratis User Baru */
+    .new-user-claim-box {
+      display: none;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(124, 58, 237, 0.18));
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.14);
+    }
+    .claim-header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .claim-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .claim-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .claim-opt-btn {
+      background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.22s;
+      text-align: left;
+    }
+    .claim-opt-btn:hover {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.16);
+      transform: translateY(-2px);
+    }
+    .claim-opt-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .claim-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .claim-opt-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .claim-claimed-info {
+      margin-top: 12px;
+      background: rgba(10, 10, 18, 0.78);
+      border: 1px dashed #34d399;
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: #d1d5db;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .role-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+    }
+    .role-member { background: rgba(156,163,175,0.2); color: #d1d5db; }
+    .role-reseller { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .role-admin { background: rgba(168,85,247,0.25); color: #d8b4fe; }
+    .role-developer { background: rgba(255,46,147,0.25); color: #f9a8d4; }
+
+    .info-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 22px;
+    }
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+      margin-top: 12px;
+    }
+    .info-item {
+      background: var(--card-2); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 14px;
+    }
+    .info-item h4 {
+      font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-item h4 i { color: var(--accent); }
+    .info-item p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+    }
+    .stat-label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: #fff; }
+    .stat-sub { font-size: 10px; color: var(--green); margin-top: 2px; }
+
+    .order-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 26px;
+      box-shadow: 0 0 25px rgba(124, 58, 237, 0.12);
+    }
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .section-title i { color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .form-group select, .form-group input, .form-group textarea {
+      background: var(--card-2); border: 1px solid var(--border); color: #fff;
+      padding: 11px 13px; border-radius: 10px; font-size: 13px; outline: none;
+    }
+    .form-group select:focus, .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+
+    .total-panel {
+      margin-top: 16px; background: #0a0a12; border: 1px dashed var(--accent);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .total-price { font-size: 22px; font-weight: 800; color: #34d399; }
+    .pay-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      padding: 12px 18px; border-radius: 11px; border: none; font-weight: 600; font-size: 13px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
+      text-decoration: none; justify-content: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #d91b42); color: #fff; flex: 1; }
+    .btn-gmail { background: #ea4335; color: #fff; flex: 1; }
+    .btn-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); color: #fff; flex: 1; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* History Order Section */
+    .history-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 26px;
+    }
+    .order-item {
+      background: var(--card-2); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .order-item:last-child { margin-bottom: 0; }
+    .st-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .st-pending { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+    .st-succes { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+    .st-error { background: rgba(248, 113, 113, 0.18); color: #f87171; }
+    .staff-status-select {
+      background: #0b0b13; border: 1px solid #3b3b5c; color: #fff;
+      padding: 6px 8px; border-radius: 8px; font-size: 11px; margin-top: 6px;
+    }
+
+    .pricelist-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;
+    }
+    .pl-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: 0.25s;
+    }
+    .pl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .pl-head {
+      padding: 12px 16px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .pl-body { padding: 12px 16px; }
+    .pl-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px;
+      cursor: pointer; border-radius: 8px;
+    }
+    .pl-row:last-child { border-bottom: none; }
+    .pl-row:hover { background: rgba(255,46,85,0.12); }
+    .pl-row span:last-child { font-weight: 700; color: #fbbf24; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 300;
+      display: none; place-items: center; padding: 16px;
+    }
+    .modal.active { display: grid; }
+    .modal-card {
+      background: #11111c; border: 1px solid var(--border); border-radius: 16px;
+      max-width: 480px; width: 100%; padding: 22px; position: relative; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; background: var(--card-2); border: none;
+      color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+    }
+    .help-links { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+    .user-role-row {
+      background: #161624; border: 1px solid #25253a; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .user-role-row select {
+      background: #0b0b13; border: 1px solid #3b3b5c; color: #fff;
+      padding: 6px 8px; border-radius: 8px; font-size: 12px;
+    }
+
+    .testi-toast {
+      position: fixed; bottom: 18px; left: 16px; right: 16px; max-width: 390px;
+      background: rgba(16, 16, 28, 0.96); border: 1px solid var(--accent);
+      border-radius: 14px; padding: 12px 14px; z-index: 150;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+      transform: translateY(150%); transition: transform 0.4s ease;
+    }
+    .testi-toast.show { transform: translateY(0); }
+    .testi-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 700; flex-shrink: 0;
+    }
+    .testi-text { font-size: 12px; line-height: 1.4; }
+    .testi-name { font-weight: 700; color: #34d399; }
+    .testi-time { font-size: 10px; color: var(--muted); }
+
+    /* Live Chat Antar User */
+    .chat-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 18px;
+      z-index: 180;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(255, 46, 85, 0.45);
+      transition: 0.2s;
+    }
+    .chat-fab:hover { transform: translateY(-2px); opacity: 0.95; }
+    .chat-fab-badge {
+      background: #10b981;
+      color: #052e16;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+    .chat-fab-badge.show { display: inline-block; }
+
+    .chat-box-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 0 25px rgba(255, 46, 85, 0.08);
+    }
+    .chat-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chat-online-pill {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chat-online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .chat-messages {
+      background: #090911;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      height: 310px;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .chat-msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+      align-self: flex-start;
+    }
+    .chat-msg-row.mine {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    .chat-msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .chat-sender {
+      font-weight: 700;
+      color: #f472b6;
+    }
+    .chat-msg-row.mine .chat-sender {
+      color: #34d399;
+    }
+    .chat-bubble {
+      background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: #f3f4f6;
+      padding: 10px 13px;
+      border-radius: 14px 14px 14px 4px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .chat-msg-row.mine .chat-bubble {
+      background: linear-gradient(135deg, rgba(255, 46, 85, 0.28), rgba(124, 58, 237, 0.34));
+      border-color: rgba(255, 46, 85, 0.45);
+      border-radius: 14px 14px 4px 14px;
+    }
+    .chat-reply-quote {
+      background: rgba(0, 0, 0, 0.35);
+      border-left: 3px solid var(--accent);
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #d1d5db;
+    }
+    .chat-reply-quote strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 10px;
+    }
+    .chat-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 3px;
+    }
+    .chat-reply-btn {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chat-reply-btn:hover { color: #f472b6; }
+    .chat-del-btn {
+      background: none;
+      border: none;
+      color: #f87171;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .chat-reply-preview {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #141422;
+      border: 1px solid rgba(255, 46, 85, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .chat-reply-preview.active { display: flex; }
+    .chat-input-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .chat-input-form input {
+      flex: 1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .chat-input-form input:focus { border-color: var(--accent); }
+    .chat-send-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .chat-send-btn:hover { opacity: 0.92; }
+    .chat-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Pemberitahuan Awal Tampilan -->
+  <div class="welcome-backdrop active" id="welcomeNoticeModal" onclick="if(event.target===this) closeWelcomeNotice()">
+    <div class="welcome-card">
+      <div class="welcome-tag"><i class="fa-solid fa-gift"></i> PEMBERITAHUAN DARI MAULZCY</div>
+      <h3>Selamat Datang di MAULZCY SOSMED!</h3>
+      <p style="font-size:12px; color:var(--muted);">
+        Nikmati penawaran pembuka khusus untuk pelanggan kami:
+      </p>
+      <div class="welcome-perks">
+        <div class="welcome-perk-item">
+          <i class="fa-solid fa-percent"></i>
+          <div><strong>Diskon 5% User Baru:</strong> Pengguna baru otomatis mendapatkan potongan <strong>5%</strong> pada pesanan pertama.</div>
+        </div>
+        <div class="welcome-perk-item">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <div><strong>Bonus Lebih Setiap Pembelian:</strong> Setiap order yang masuk akan diberikan <strong>bonus ekstra</strong> dari kami.</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeWelcomeNotice()">
+        <i class="fa-solid fa-check"></i> Mengerti &amp; Mulai Order
+      </button>
+    </div>
+  </div>
+
+  <!-- Notifikasi K-Pop Atas dengan Background Transparan -->
+  <div class="kpop-top-notice" id="kpopNoticeBar">
+    <span class="kpop-chip"><i class="fa-solid fa-sparkles"></i> NEW UPDATE</span>
+    <div class="kpop-msg" id="kpopNoticeText">
+      <strong>★ MAULZCY INFO:</strong> teruntuk pengguna maulzcy yang baru daftar akan mendapatkan diskon 5% diawal, dan setiap order akan mendapatkan bonus tambahan dari maulzcy
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <div>
+        <h1>MAULZCY SOSMED</h1>
+        <span>Pusat Layanan Smm MaulzCy</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="saldo-pill" id="headerSaldo">
+        <i class="fa-solid fa-wallet"></i> <span id="saldoDisplay">Rp 0</span>
+      </div>
+      <button class="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawerOverlay" onclick="if(event.target===this) toggleDrawer()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <strong>Menu Navigasi</strong>
+        <button class="modal-close" style="position:static" onclick="toggleDrawer()">✕</button>
+      </div>
+      <a href="index.html"><i class="fa-solid fa-house"></i> Beranda &amp; Order</a>
+      <a href="#liveChatSection" onclick="toggleDrawer()"><i class="fa-solid fa-comments"></i> Live Chat User</a>
+      <a href="deposit.html"><i class="fa-solid fa-circle-plus"></i> Deposit Saldo</a>
+      <a href="riwayat.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+      <button class="menu-btn" onclick="openWelcomeNotice()"><i class="fa-solid fa-gift"></i> MaulzCy Info</button>
+      <button class="menu-btn" id="devRoleMenuBtn" style="display:none;" onclick="openDevRoleModal()">
+        <i class="fa-solid fa-user-shield"></i> Kelola Role User (Developer)
+      </button>
+      <button class="menu-btn" onclick="openModal('modalCaraOrder')"><i class="fa-solid fa-book-open"></i> Cara Order</button>
+      <button class="menu-btn" onclick="openModal('modalBantuan')"><i class="fa-solid fa-headset"></i> Bantuan</button>
+      <button class="menu-btn" onclick="openModal('modalProfil')"><i class="fa-solid fa-user"></i> Profil Akun</button>
+      <hr style="border-color: var(--border); margin: 6px 0;">
+      <a href="login.html" id="authMenuLink"><i class="fa-solid fa-right-to-bracket"></i> Login / Daftar</a>
+      <button class="menu-btn" id="logoutBtn" style="display:none; color:#f87171;" onclick="logoutUser()">
+        <i class="fa-solid fa-right-from-bracket" style="color:#f87171;"></i> Keluar Akun
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="protocol-warning" id="fileProtocolNotice">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <strong>NEW UPDATE MAULZCY:</strong> TAMBAHAN BONUS SERTA GRATIS UNTUK USER BARU MAULZCY, TERUNTUK JAM OPERASI WEB MAULZCY HANYA DITENTUKAN JAM TERSEDIA (<code>OPEN 06:00-22:30 WIB ~ CLOSE 22:30-05:00 WIB</code>).
+    </div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h2>Suntik Social Media Instan &amp; Terpercaya</h2>
+          <p>Lebih dari sekedar angka, ini tentang progress kamu! Diskon 5% user baru &amp; bonus lebih di setiap pembelian.</p>
+        </div>
+        <div id="userGreeting" style="font-size:12px; background:#0b0b13; padding:8px 14px; border-radius:10px; border:1px solid var(--border);">
+          Status: <strong style="color:#fbbf24;">Belum Login</strong>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge"><i class="fa-solid fa-percent"></i> Diskon 5% User Baru</span>
+        <span class="badge"><i class="fa-solid fa-gift"></i> Bonus Lebih Setiap Order</span>
+        <span class="badge"><i class="fa-solid fa-bolt"></i> Proses Cepat</span>
+        <span class="badge"><i class="fa-solid fa-shield-halved"></i> Akun Aman</span>
+      </div>
+    </div>
+
+    <!-- Pilihan Klaim Gratis Khusus User Baru -->
+    <div class="new-user-claim-box" id="newUserClaimSection">
+      <div class="claim-header-tag"><i class="fa-solid fa-gift"></i> BONUS KHUSUS PENGGUNA BARU</div>
+      <div class="claim-title">
+        USER BARU AKAN MENDAPATKAN SUNTIK SOSMED SECARA GRATIS, SILAHKAN PILIH SALAH SATU DIBAWAH INI
+      </div>
+      <div class="claim-options-grid">
+        <button type="button" class="claim-opt-btn" id="claimBtnTiktokLike" onclick="claimFreeSosmed('LIKE TIKTOK')">
+          <div class="claim-opt-left">
+            <div class="claim-opt-icon" style="background: rgba(255,46,85,0.2); color: #ff2e55;">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div>
+              <div>LIKE TIKTOK</div>
+              <div style="font-size:10px; color:var(--muted); font-weight:500;">Gratis 1x Claim</div>
+            </div>
+          </div>
+          <i class="fa-brands fa-instagram" style="color:#f472b6; font-size:16px;"></i>
+        </button>
+
+        <button type="button" class="claim-opt-btn" id="claimBtnWaReact" onclick="claimFreeSosmed('REACTION WHATSAPP')">
+          <div class="claim-opt-left">
+            <div class="claim-opt-icon" style="background: rgba(34,197,94,0.2); color: #22c55e;">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div>
+              <div>REACTION WHATSAPP</div>
+              <div style="font-size:10px; color:var(--muted); font-weight:500;">Gratis 1x Claim</div>
+            </div>
+          </div>
+          <i class="fa-brands fa-instagram" style="color:#f472b6; font-size:16px;"></i>
+        </button>
+
+        <button type="button" class="claim-opt-btn" id="claimBtnTiktokView" onclick="claimFreeSosmed('VIEW TIKTOK')">
+          <div class="claim-opt-left">
+            <div class="claim-opt-icon" style="background: rgba(56,189,248,0.2); color: #38bdf8;">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <div>
+              <div>VIEW TIKTOK</div>
+              <div style="font-size:10px; color:var(--muted); font-weight:500;">Gratis 1x Claim</div>
+            </div>
+          </div>
+          <i class="fa-brands fa-instagram" style="color:#f472b6; font-size:16px;"></i>
+        </button>
+      </div>
+      <div class="claim-claimed-info" id="claimStatusBox"></div>
+    </div>
+
+    <div class="info-box">
+      <div class="section-title" style="margin-bottom:4px;"><i class="fa-solid fa-circle-info"></i> Fungsi &amp; Manfaat Website</div>
+      <p style="font-size:12px; color:var(--muted);">
+        Website <strong>MAULZCY SOSMED</strong> dirancang sebagai pusat pemesanan layanan pertumbuhan media sosial yang praktis, transparan, dan terstruktur.
+      </p>
+      <div class="info-grid">
+        <div class="info-item">
+          <h4><i class="fa-solid fa-rocket"></i> Meningkatkan Jangkauan &amp; Kepercayaan</h4>
+          <p>Membantu memperkuat tampilan awal akun, channel, maupun toko online agar terlihat lebih kredibel dan menarik perhatian audiens.</p>
+        </div>
+        <div class="info-item">
+          <h4><i class="fa-solid fa-calculator"></i> Hitung Otomatis &amp; Proporsional</h4>
+          <p>Cukup pilih layanan dan masukkan <em>quantity</em> bebas sesuai kebutuhan, total harga otomatis dihitung akurat mengikuti skala paket.</p>
+        </div>
+        <div class="info-item">
+          <h4><i class="fa-solid fa-wallet"></i> Order Pakai Saldo atau Instagram</h4>
+          <p>Bisa menggunakan saldo akun yang sudah didepositkan atau langsung order melalui Instagram resmi kami.</p>
+        </div>
+        <div class="info-item">
+          <h4><i class="fa-solid fa-clock-rotate-left"></i> History &amp; Auto Refund</h4>
+          <p>Setiap order tercatat dengan ID Order &amp; harga. Jika status <strong>error</strong> (username salah), saldo otomatis di-refund.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label"><i class="fa-solid fa-users"></i> Total Pengguna Aktif</div>
+        <div class="stat-val" id="totalUsersVal">5.852</div>
+        <div class="stat-sub"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><i class="fa-solid fa-cart-check"></i> Total Transaksi</div>
+        <div class="stat-val" id="totalTxVal">6.945</div>
+        <div class="stat-sub"></div>
+      </div>
+    </div>
+
+    <div class="order-box" id="orderSection">
+      <div class="section-title"><i class="fa-solid fa-bag-shopping"></i> Form Order Layanan Suntik Sosmed</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>1. Pilih Platform / Layanan</label>
+          <select id="serviceSelect" onchange="onServiceChange()"></select>
+        </div>
+        <div class="form-group">
+          <label>2. Pilih Paket Referensi (Opsional)</label>
+          <select id="packageSelect" onchange="onPackageChange()"></select>
+        </div>
+        <div class="form-group">
+          <label>3. Quantity (Isi Jumlah Angka Bebas)</label>
+          <input type="number" id="qtyInput" min="100" step="10" value="100" oninput="calculateTotal()" placeholder="Contoh: 100, 400, 500, 1000" />
+        </div>
+        <div class="form-group">
+          <label>4. Username / Link Target (Tanpa Password)</label>
+          <input type="text" id="targetInput" placeholder="Contoh: @username atau link" />
+        </div>
+      </div>
+
+      <div class="total-panel">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">Estimasi Total Pembayaran:</div>
+          <div class="total-price" id="totalPriceText">Rp 3.325</div>
+          <div style="font-size:11px; color:#34d399;" id="promoNoteText">Diskon 5% User Baru Aktif • + Bonus Lebih Tiap Pembelian</div>
+          <div style="font-size:11px; color:var(--muted);" id="rateInfoText">Harga Paket Resmi (100 Fllwrs)</div>
+        </div>
+        <div style="font-size:12px; text-align:right;">
+          <div>Saldo Anda: <strong id="orderSaldoText" style="color:#34d399;">Rp 0</strong></div>
+          <a href="deposit.html" style="color:var(--accent); font-size:11px; text-decoration:none;">+ Isi Saldo Deposit</a>
+        </div>
+      </div>
+
+      <div class="pay-actions">
+        <button class="btn btn-primary" onclick="processOrder('saldo')">
+          <i class="fa-solid fa-wallet"></i> Order Pakai Saldo
+        </button>
+        <button class="btn btn-ig" onclick="processOrder('instagram')">
+          <i class="fa-brands fa-instagram"></i> Order via Instagram
+        </button>
+      </div>
+    </div>
+
+    <!-- History (Riwayat Order) -->
+    <div class="history-box" id="historySection">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div class="section-title" style="margin-bottom:0;"><i class="fa-solid fa-clock-rotate-left"></i> History Order</div>
+        <a href="riwayat.html" style="font-size:12px; color:#f472b6; text-decoration:none;">Lihat Halaman Penuh →</a>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:12px; line-height:1.5;">
+        Status: <strong style="color:#fbbf24;">pending</strong> = masih tahap proses owner •
+        <strong style="color:#34d399;">succes</strong> = orderan sudah berhasil •
+        <strong style="color:#f87171;">error</strong> = username salah &amp; otomatis refund (untuk order saldo).
+      </div>
+      <div id="orderHistoryList" style="font-size:12px; color:var(--muted);">
+        Silakan login untuk melihat history order Anda.
+      </div>
+    </div>
+
+
+    <!-- Live Chat Antar User -->
+    <div class="chat-box-section" id="liveChatSection">
+      <div class="chat-header-bar">
+        <div class="section-title" style="margin-bottom:0;">
+          <i class="fa-solid fa-comments"></i> Live Chat Komunitas User
+        </div>
+        <div class="chat-online-pill">
+          <span class="chat-online-dot"></span> Real-Time Chat Aktif
+        </div>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Ngobrol langsung dengan pengguna lain, tanya testimoni, atau saling balas pesan secara otomatis &amp; real-time.
+      </p>
+
+      <div class="chat-messages" id="chatMessagesBox">
+        <div class="chat-empty">Memuat percakapan...</div>
+      </div>
+
+      <div class="chat-reply-preview" id="chatReplyPreview">
+        <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+          <span style="color:#fbbf24; font-weight:700;">Membalas <span id="replyTargetName">user</span>:</span>
+          <span id="replyTargetText" style="color:#d1d5db;">...</span>
+        </div>
+        <button type="button" onclick="cancelChatReply()" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:700;">✕</button>
+      </div>
+
+      <form class="chat-input-form" onsubmit="sendChatMessage(event)">
+        <input
+          type="text"
+          id="chatMessageInput"
+          maxlength="350"
+          placeholder="Ketik pesan untuk bicara dengan user lain..."
+          autocomplete="off"
+        />
+        <button type="submit" class="chat-send-btn" id="chatSendBtn">
+          <i class="fa-solid fa-paper-plane"></i> Kirim
+        </button>
+      </form>
+    </div>
+
+    <div class="section-title"><i class="fa-solid fa-list-check"></i> Daftar Harga MAULZCY SOSMED</div>
+    <div class="pricelist-grid" id="pricelistGrid"></div>
+
+    <div style="margin-top:24px; text-align:center; font-size:12px; color:var(--muted);">
+      Instagram Resmi: <strong style="color:#f472b6;">@maulzcy.pusat.layanan.digital</strong> | Gmail: <strong style="color:#f87171;">maulzboys@gmail.com</strong>
+    </div>
+  </div>
+
+  <!-- Modal Kelola Role User (Hanya untuk Developer / Owner) -->
+  <div class="modal" id="modalDevRoles" onclick="if(event.target===this) closeModal('modalDevRoles')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalDevRoles')">✕</button>
+      <h3 style="margin-bottom:8px;"><i class="fa-solid fa-user-shield" style="color:#f472b6;"></i> Kelola Role User (Developer Only)</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Role tersedia: <strong>member</strong>, <strong>reseller</strong>, <strong>admin</strong>, <strong>developer</strong>. Hanya <strong>developer</strong> yang dapat mengubah role.
+      </p>
+      <div id="devUsersList" style="font-size:12px; color:var(--muted);">Memuat daftar user...</div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalCaraOrder" onclick="if(event.target===this) closeModal('modalCaraOrder')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalCaraOrder')">✕</button>
+      <h3 style="margin-bottom:12px;"><i class="fa-solid fa-book-open" style="color:var(--accent);"></i> Cara Order</h3>
+      <ol style="padding-left:18px; font-size:13px; color:#d1d5db; line-height:1.7;">
+        <li><strong>Login / Daftar</strong> akun terlebih dahulu melalui menu kanan atas (user baru dapat <strong>diskon 5%</strong> &amp; <strong>bonus lebih</strong> tiap order).</li>
+        <li>Pilih platform &amp; layanan yang diinginkan pada <strong>Pricelist</strong> atau Form Order.</li>
+        <li>Masukkan <strong>Quantity</strong> (jumlah angka bebas) dan <strong>Username/Link target</strong> (pastikan akun tidak di-private).</li>
+        <li>Pilih metode <strong>Order Pakai Saldo</strong> atau <strong>Order via Instagram</strong> (<code>@maulzcy.pusat.layanan.digital</code>).</li>
+        <li>Pantau status pesanan (<code>pending</code>, <code>succes</code>, <code>error</code>) pada <strong>History Order</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="modal" id="modalBantuan" onclick="if(event.target===this) closeModal('modalBantuan')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalBantuan')">✕</button>
+      <h3 style="margin-bottom:8px;"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> Bantuan</h3>
+      <p style="font-size:12px; color:var(--muted); line-height:1.6;">
+        Hubungi saluran resmi kami melalui Instagram atau Gmail di bawah ini:
+      </p>
+      <div class="help-links">
+        <a
+          href="https://www.instagram.com/maulzcy.pusat.layanan.digital/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ig"
+        >
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+        <a
+          href="mailto:maulzboys@gmail.com?subject=Bantuan%20MAULZCY%20SOSMED&body=Halo%20Admin%2C%20saya%20ingin%20bertanya%20mengenai%20layanan."
+          class="btn btn-gmail"
+        >
+          <i class="fa-solid fa-envelope"></i> Gmail
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalProfil" onclick="if(event.target===this) closeModal('modalProfil')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalProfil')">✕</button>
+      <h3 style="margin-bottom:12px;"><i class="fa-solid fa-user" style="color:var(--accent);"></i> Profil Pengguna</h3>
+      <div id="profilContent" style="font-size:13px; color:#d1d5db; line-height:1.8;">
+        Memuat data profil...
+      </div>
+    </div>
+  </div>
+
+
+  <button type="button" class="chat-fab" onclick="scrollToLiveChat()" aria-label="Buka Live Chat">
+    <i class="fa-solid fa-comments"></i> Chat User
+    <span class="chat-fab-badge" id="chatUnreadBadge">Baru</span>
+  </button>
+
+  <div class="testi-toast" id="testiToast">
+    <div class="testi-avatar" id="testiAvatar">a</div>
+    <div class="testi-text">
+      <div><span class="testi-name" id="testiName">andi pratama</span> <span class="testi-time">• baru saja</span></div>
+      <div id="testiDesc" style="color:#e5e7eb;">baru saja order 1.000 instagram followers permanen, dapat bonus lebih &amp; proses cepat!</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, get, set, push, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9mUuK5Wyw2DCrtbqN9PoToQ4SdQ5WZvc",
+      authDomain: "maulz-store.firebaseapp.com",
+      databaseURL: "https://maulz-store-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulz-store",
+      storageBucket: "maulz-store.firebasestorage.app",
+      messagingSenderId: "327863876548",
+      appId: "1:327863876548:web:4efadf1f8ad9f06a3b0291"
+    };
+
+    const VALID_ROLES = ["member", "reseller", "admin", "developer"];
+    const VALID_ORDER_STATUSES = ["pending", "succes", "error"];
+    const DEVELOPER_EMAILS = ["admin@maulzcy.com", "maulzboys@gmail.com"];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    if (window.location.protocol === "file:" || window.location.protocol === "content:") {
+      const warnEl = document.getElementById("fileProtocolNotice");
+      if (warnEl) warnEl.style.display = "block";
+    }
+
+    const PRICELIST = [
+      {
+        id: "ig_followers",
+        name: "INSTAGRAM FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #9333ea, #ec4899)",
+        icon: "fa-brands fa-instagram",
+        tiers: [
+          { qty: 100, price: 3500 },
+          { qty: 300, price: 10000 },
+          { qty: 500, price: 14000 },
+          { qty: 1000, price: 23500 },
+          { qty: 5000, price: 125000 },
+          { qty: 10000, price: 192000 }
+        ]
+      },
+      {
+        id: "like_all",
+        name: "LIKE IG/TT/FB/YT",
+        unit: "Likes",
+        color: "linear-gradient(90deg, #dc2626, #ef4444)",
+        icon: "fa-solid fa-heart",
+        tiers: [
+          { qty: 100, price: 2500 },
+          { qty: 300, price: 6000 },
+          { qty: 500, price: 11000 },
+          { qty: 1000, price: 18000 },
+          { qty: 5000, price: 27500 },
+          { qty: 10000, price: 46000 }
+        ]
+      },
+      {
+        id: "yt_subscriber",
+        name: "YOUTUBE SUBSCRIBER",
+        unit: "Subs",
+        color: "linear-gradient(90deg, #b91c1c, #dc2626)",
+        icon: "fa-brands fa-youtube",
+        tiers: [
+          { qty: 100, price: 13500 },
+          { qty: 200, price: 23500 },
+          { qty: 300, price: 29000 },
+          { qty: 400, price: 50000 },
+          { qty: 500, price: 65000 },
+          { qty: 1000, price: 137000 }
+        ]
+      },
+      {
+        id: "tt_followers",
+        name: "TIKTOK FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #111827, #374151)",
+        icon: "fa-brands fa-tiktok",
+        tiers: [
+          { qty: 100, price: 5000 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 26000 },
+          { qty: 1000, price: 41500 },
+          { qty: 3000, price: 112000 },
+          { qty: 5000, price: 170000 }
+        ]
+      },
+      {
+        id: "fb_followers",
+        name: "FACEBOOK FOLLOWERS",
+        unit: "Followers",
+        color: "linear-gradient(90deg, #1d4ed8, #3b82f6)",
+        icon: "fa-brands fa-facebook-f",
+        tiers: [
+          { qty: 100, price: 5000 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 22500 },
+          { qty: 1000, price: 41500 },
+          { qty: 5000, price: 140000 },
+          { qty: 10000, price: 190000 },
+          { qty: 50000, price: 475000 }
+        ]
+      },
+      {
+        id: "shopee_followers",
+        name: "SHOPEE FOLLOWERS",
+        unit: "Foll",
+        color: "linear-gradient(90deg, #ea580c, #f97316)",
+        icon: "fa-solid fa-bag-shopping",
+        tiers: [
+          { qty: 100, price: 4500 },
+          { qty: 200, price: 9000 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 22500 },
+          { qty: 1000, price: 32500 },
+          { qty: 5000, price: 122000 },
+          { qty: 10000, price: 190000 }
+        ]
+      },
+      {
+        id: "linkedin_followers",
+        name: "LINKEDIN FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #0369a1, #0284c7)",
+        icon: "fa-brands fa-linkedin-in",
+        tiers: [
+          { qty: 100, price: 13500 },
+          { qty: 300, price: 37000 },
+          { qty: 500, price: 60000 },
+          { qty: 1000, price: 112000 },
+          { qty: 5000, price: 515000 }
+        ]
+      },
+      {
+        id: "twitter_followers",
+        name: "TWITTER FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #18181b, #27272a)",
+        icon: "fa-brands fa-x-twitter",
+        tiers: [
+          { qty: 100, price: 9000 },
+          { qty: 300, price: 23000 },
+          { qty: 500, price: 37000 },
+          { qty: 1000, price: 70000 },
+          { qty: 5000, price: 300000 }
+        ]
+      },
+      {
+        id: "wa_channel",
+        name: "WHATSAPP CHANNEL",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #15803d, #22c55e)",
+        icon: "fa-brands fa-whatsapp",
+        tiers: [
+          { qty: 100, price: 1800 },
+          { qty: 300, price: 4500 },
+          { qty: 500, price: 7200 },
+          { qty: 1000, price: 9500 },
+          { qty: 5000, price: 46000 }
+        ]
+      },
+      {
+        id: "tg_channel",
+        name: "TELEGRAM CHANNEL",
+        unit: "Subs",
+        color: "linear-gradient(90deg, #0284c7, #38bdf8)",
+        icon: "fa-brands fa-telegram",
+        tiers: [
+          { qty: 100, price: 5200 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 22500 },
+          { qty: 1000, price: 41500 },
+          { qty: 5000, price: 177000 }
+        ]
+      }
+    ];
+
+    let currentUser = null;
+    let userRole = "member";
+    let isNewUser = true;
+    let userData = { saldo: 0, username: "Tamu", email: "-", role: "member", freeClaim: null };
+    let statsTimerId = null;
+
+    const formatRp = (num) => "Rp " + Math.round(num).toLocaleString("id-ID");
+    const isDeveloper = () => userRole === "developer";
+    const canManageStaffFeatures = () => userRole === "developer" || userRole === "admin";
+
+    function renderRoleBadge(role) {
+      const clean = VALID_ROLES.includes(role) ? role : "member";
+      return `<span class="role-pill role-${clean}">${clean}</span>`;
+    }
+
+    function normalizeOrderStatus(st) {
+      const s = String(st || "pending").toLowerCase();
+      if (s === "succes" || s === "success" || s === "selesai") return "succes";
+      if (s === "error" || s === "gagal") return "error";
+      return "pending";
+    }
+
+    function statusDescription(st, refunded) {
+      if (st === "succes") return "Orderan sudah berhasil";
+      if (st === "error") return refunded ? "Username salah • otomatis refund saldo" : "Username salah • otomatis refund";
+      return "Masih tahap proses owner";
+    }
+
+    function initKpopNotice() {
+      const noticeRef = ref(db, "announcement");
+      onValue(noticeRef, (snap) => {
+        if (snap.exists()) {
+          const d = snap.val();
+          const title = d.title || "★ MAULZCY INFO:";
+          const message = d.message || "";
+          document.getElementById("kpopNoticeText").innerHTML = `<strong>${title}</strong> ${message}`;
+        }
+      }, () => {});
+    }
+
+    function updateNewUserClaimUI() {
+      const claimSection = document.getElementById("newUserClaimSection");
+      const statusBox = document.getElementById("claimStatusBox");
+      const btns = [
+        document.getElementById("claimBtnTiktokLike"),
+        document.getElementById("claimBtnWaReact"),
+        document.getElementById("claimBtnTiktokView")
+      ];
+
+      if (!currentUser) {
+        claimSection.style.display = "none";
+        return;
+      }
+
+      const existingClaim = userData.freeClaim;
+      if (existingClaim && existingClaim.orderId) {
+        claimSection.style.display = "block";
+        btns.forEach(b => { if (b) b.disabled = true; });
+        statusBox.style.display = "block";
+        statusBox.innerHTML = `
+          <strong style="color:#34d399;">✔ Kamu sudah melakukan claim gratis!</strong><br>
+          Pilihan: <strong>${existingClaim.service}</strong> • ID Order: <strong>${existingClaim.orderId}</strong> • Antrian: <strong>#${existingClaim.queueNumber}</strong>
+        `;
+      } else if (isNewUser) {
+        claimSection.style.display = "block";
+        btns.forEach(b => { if (b) b.disabled = false; });
+        statusBox.style.display = "none";
+      } else {
+        claimSection.style.display = "none";
+      }
+    }
+
+    window.claimFreeSosmed = async (selectedOption) => {
+      if (!currentUser) return;
+
+      if (userData.freeClaim && userData.freeClaim.orderId) {
+        alert(`Anda sudah pernah melakukan claim gratis (${userData.freeClaim.service}) dengan ID Order ${userData.freeClaim.orderId}.`);
+        return;
+      }
+
+      if (!isNewUser) {
+        alert("Maaf, fitur claim gratis ini hanya berlaku untuk pengguna baru!");
+        return;
+      }
+
+      try {
+        const orderId = "FREE-" + Date.now().toString().slice(-6);
+        const usernameVal = userData.username || currentUser.email.split("@")[0];
+        const gmailVal = currentUser.email;
+
+        const queueRef = ref(db, "stats/freeClaimQueue");
+        const txResult = await runTransaction(queueRef, (cur) => (Number(cur) || 0) + 1);
+        const queueNumber = txResult.snapshot.val() || 1;
+
+        const claimPayload = {
+          orderId,
+          service: selectedOption,
+          username: usernameVal,
+          email: gmailVal,
+          queueNumber,
+          claimedAt: new Date().toISOString()
+        };
+
+        await update(ref(db, `users/${currentUser.uid}`), {
+          freeClaim: claimPayload
+        });
+
+        await push(ref(db, `orders/${currentUser.uid}`), {
+          orderId,
+          userEmail: gmailVal,
+          service: `CLAIM GRATIS - ${selectedOption}`,
+          qty: 1,
+          bonusQty: 0,
+          discountAmount: 0,
+          unit: "Paket Gratis",
+          target: usernameVal,
+          total: 0,
+          queueNumber,
+          refunded: false,
+          roleAtOrder: userRole,
+          method: "Claim Gratis User Baru (Instagram)",
+          status: "pending",
+          createdAt: new Date().toISOString()
+        });
+
+        userData.freeClaim = claimPayload;
+        isNewUser = false;
+        updateNewUserClaimUI();
+        calculateTotal();
+
+        const igMessageFormat = [
+          "HALLO OWNER MAULZCY SAYA INGIN CLAIM GRATIS ",
+          `ID ORDER : ${orderId}`,
+          `USERNAME : ${usernameVal}`,
+          `GMAIL : ${gmailVal}`,
+          `ANTRIAN : ${queueNumber}`,
+          "SEGERA DI PROSES, SEKIAN TERIMAKASIH MAULZCY"
+        ].join("\n");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(igMessageFormat).catch(() => {});
+        }
+
+        alert(`Claim ${selectedOption} berhasil dicatat & format otomatis disalin ke clipboard:\n\n${igMessageFormat}\n\nAnda akan langsung diarahkan ke Instagram owner.`);
+        window.open("https://www.instagram.com/maulzcy.pusat.layanan.digital/", "_blank", "noopener,noreferrer");
+      } catch (err) {
+        alert("Gagal memproses claim gratis: " + (err?.message || "Periksa koneksi & rules Firebase."));
+      }
+    };
+
+    window.openDevRoleModal = () => {
+      document.getElementById("drawerOverlay").classList.remove("active");
+      if (!isDeveloper()) {
+        alert("Akses ditolak! Hanya role developer yang dapat mengelola role user.");
+        return;
+      }
+      document.getElementById("modalDevRoles").classList.add("active");
+      loadUsersForDeveloper();
+    };
+
+    function loadUsersForDeveloper() {
+      onValue(ref(db, "users"), (snap) => {
+        const container = document.getElementById("devUsersList");
+        if (!snap.exists()) {
+          container.innerHTML = "Belum ada data user.";
+          return;
+        }
+        const entries = Object.entries(snap.val());
+        container.innerHTML = entries.map(([uid, u]) => {
+          const r = VALID_ROLES.includes(u.role) ? u.role : "member";
+          return `
+            <div class="user-role-row">
+              <div>
+                <div style="color:#fff; font-weight:700;">${u.username || uid}</div>
+                <div style="color:#9ca3af; font-size:11px;">${u.email || "-"} • ${renderRoleBadge(r)}</div>
+              </div>
+              <select onchange="changeUserRole('${uid}', this.value)">
+                ${VALID_ROLES.map(optRole => `<option value="${optRole}" ${r === optRole ? "selected" : ""}>${optRole}</option>`).join("")}
+              </select>
+            </div>
+          `;
+        }).join("");
+      }, () => {});
+    }
+
+    window.changeUserRole = async (targetUid, newRole) => {
+      if (!currentUser || !isDeveloper()) {
+        alert("Akses ditolak! Hanya developer yang dapat mengubah role user.");
+        return;
+      }
+      if (!VALID_ROLES.includes(newRole)) return;
+
+      await update(ref(db, `users/${targetUid}`), {
+        role: newRole,
+        roleUpdatedBy: currentUser.email,
+        roleUpdatedAt: new Date().toISOString()
+      });
+      alert(`Role user berhasil diubah menjadi "${newRole}".`);
+    };
+
+    window.updateOrderStatus = async (ownerUid, orderKey, nextStatus) => {
+      if (!currentUser || !canManageStaffFeatures()) {
+        alert("Hanya admin atau developer yang dapat mengubah status order.");
+        return;
+      }
+      if (!VALID_ORDER_STATUSES.includes(nextStatus)) return;
+
+      const orderRef = ref(db, `orders/${ownerUid}/${orderKey}`);
+      const snap = await get(orderRef);
+      if (!snap.exists()) return;
+      const ord = snap.val();
+
+      let didRefund = Boolean(ord.refunded);
+      if (nextStatus === "error" && ord.method === "Saldo Akun" && !ord.refunded) {
+        const refundAmt = Number(ord.total || 0);
+        await runTransaction(ref(db, `users/${ownerUid}/saldo`), (cur) => Number(cur || 0) + refundAmt);
+        didRefund = true;
+      }
+
+      await update(orderRef, {
+        status: nextStatus,
+        refunded: didRefund,
+        updatedAt: new Date().toISOString(),
+        updatedBy: currentUser.email
+      });
+    };
+
+    function renderOrderHistoryList(listEl, rows, isStaffView) {
+      if (!rows.length) {
+        listEl.innerHTML = "Belum ada order yang tercatat di history.";
+        return;
+      }
+      listEl.innerHTML = rows.map(o => {
+        const st = normalizeOrderStatus(o.status);
+        const priceNum = Number(o.total || 0);
+        const bonusText = o.bonusQty ? ` (+bonus ${Number(o.bonusQty).toLocaleString("id-ID")} ${o.unit || ""})` : "";
+        const queueText = o.queueNumber ? ` • Antrian #${o.queueNumber}` : "";
+        return `
+          <div class="order-item">
+            <div>
+              <div style="font-weight:700; color:#fff;">
+                ID: <span style="color:#f472b6;">${o.orderId || "-"}</span> • ${o.service || "-"}
+              </div>
+              <div style="color:#34d399; font-weight:700; margin-top:2px;">
+                Harga Order: ${priceNum === 0 ? "GRATIS (Rp 0)" : formatRp(priceNum)}
+              </div>
+              <div style="color:#9ca3af; font-size:11px; margin-top:2px;">
+                Qty: ${Number(o.qty || 0).toLocaleString("id-ID")} ${o.unit || ""}${bonusText} • Target: ${o.target || "-"} • ${o.method || "-"}${queueText}
+                ${isStaffView && o.userEmail ? ` • User: ${o.userEmail}` : ""}
+              </div>
+              <div style="font-size:11px; color:#d1d5db; margin-top:3px;">
+                Keterangan: ${statusDescription(st, Boolean(o.refunded))}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="st-badge st-${st}">${st}</span>
+              ${isStaffView ? `
+                <div>
+                  <select class="staff-status-select" onchange="updateOrderStatus('${o.ownerUid}', '${o.orderKey}', this.value)">
+                    <option value="pending" ${st === "pending" ? "selected" : ""}>pending</option>
+                    <option value="succes" ${st === "succes" ? "selected" : ""}>succes</option>
+                    <option value="error" ${st === "error" ? "selected" : ""}>error (auto refund)</option>
+                  </select>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function listenOrderHistory(uid) {
+      const listEl = document.getElementById("orderHistoryList");
+      if (canManageStaffFeatures()) {
+        onValue(ref(db, "orders"), (snap) => {
+          if (!snap.exists()) {
+            renderOrderHistoryList(listEl, [], true);
+            return;
+          }
+          const rows = [];
+          Object.entries(snap.val()).forEach(([ownerUid, userOrders]) => {
+            Object.entries(userOrders).forEach(([orderKey, ord]) => {
+              rows.push({ ownerUid, orderKey, ...ord });
+            });
+          });
+          rows.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          renderOrderHistoryList(listEl, rows.slice(0, 15), true);
+        }, () => {});
+      } else {
+        onValue(ref(db, `orders/${uid}`), (snap) => {
+          if (!snap.exists()) {
+            renderOrderHistoryList(listEl, [], false);
+            return;
+          }
+          const rows = Object.entries(snap.val())
+            .map(([orderKey, ord]) => ({ ownerUid: uid, orderKey, ...ord }))
+            .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          renderOrderHistoryList(listEl, rows.slice(0, 10), false);
+        }, () => {});
+      }
+    }
+
+    function initPricelist() {
+      const grid = document.getElementById("pricelistGrid");
+      const svcSelect = document.getElementById("serviceSelect");
+      grid.innerHTML = "";
+      svcSelect.innerHTML = "";
+
+      PRICELIST.forEach((svc, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = svc.name;
+        svcSelect.appendChild(opt);
+
+        const rowsHtml = svc.tiers.map(t => `
+          <div class="pl-row" onclick="selectFromCard(${idx}, ${t.qty})">
+            <span>${t.qty.toLocaleString("id-ID")} ${svc.unit}</span>
+            <span>: ${formatRp(t.price)}</span>
+          </div>
+        `).join("");
+
+        grid.innerHTML += `
+          <div class="pl-card">
+            <div class="pl-head" style="background:${svc.color}">
+              <i class="${svc.icon}"></i> ${svc.name}
+            </div>
+            <div class="pl-body">${rowsHtml}</div>
+          </div>
+        `;
+      });
+      onServiceChange();
+    }
+
+    window.onServiceChange = () => {
+      const idx = document.getElementById("serviceSelect").value;
+      const svc = PRICELIST[idx];
+      const pkgSelect = document.getElementById("packageSelect");
+      pkgSelect.innerHTML = `<option value="custom">-- Custom Quantity Bebas --</option>`;
+      svc.tiers.forEach(t => {
+        const o = document.createElement("option");
+        o.value = t.qty;
+        o.textContent = `${t.qty.toLocaleString("id-ID")} ${svc.unit} (${formatRp(t.price)})`;
+        pkgSelect.appendChild(o);
+      });
+      pkgSelect.value = svc.tiers[0].qty;
+      document.getElementById("qtyInput").value = svc.tiers[0].qty;
+      calculateTotal();
+    };
+
+    window.onPackageChange = () => {
+      const val = document.getElementById("packageSelect").value;
+      if (val !== "custom") {
+        document.getElementById("qtyInput").value = val;
+      }
+      calculateTotal();
+    };
+
+    window.selectFromCard = (svcIdx, qty) => {
+      document.getElementById("serviceSelect").value = svcIdx;
+      onServiceChange();
+      document.getElementById("packageSelect").value = qty;
+      document.getElementById("qtyInput").value = qty;
+      calculateTotal();
+      document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.calculateTotal = () => {
+      const idx = document.getElementById("serviceSelect").value;
+      const svc = PRICELIST[idx];
+      const tiers = svc.tiers;
+      const qty = Math.max(0, parseInt(document.getElementById("qtyInput").value) || 0);
+
+      const exactTier = tiers.find(t => t.qty === qty);
+      let baseTotal = 0;
+      let rateNote = "";
+
+      if (qty === 0) {
+        baseTotal = 0;
+        rateNote = "Masukkan jumlah quantity";
+        document.getElementById("packageSelect").value = "custom";
+      } else if (exactTier) {
+        baseTotal = exactTier.price;
+        rateNote = `Harga Paket Resmi (${qty.toLocaleString("id-ID")} ${svc.unit})`;
+        document.getElementById("packageSelect").value = qty;
+      } else {
+        document.getElementById("packageSelect").value = "custom";
+        const first = tiers[0];
+        const last = tiers[tiers.length - 1];
+
+        if (qty < first.qty) {
+          baseTotal = Math.round((qty / first.qty) * first.price);
+          rateNote = `Custom (< ${first.qty} ${svc.unit}) • Proporsional dari paket ${first.qty} (${formatRp(first.price)})`;
+        } else if (qty > last.qty) {
+          baseTotal = Math.round((qty / last.qty) * last.price);
+          rateNote = `Custom (> ${last.qty.toLocaleString("id-ID")} ${svc.unit}) • Tarif paket ${last.qty.toLocaleString("id-ID")} (${formatRp(last.price)})`;
+        } else {
+          let lower = first;
+          let upper = last;
+          for (let i = 0; i < tiers.length - 1; i++) {
+            if (qty > tiers[i].qty && qty < tiers[i + 1].qty) {
+              lower = tiers[i];
+              upper = tiers[i + 1];
+              break;
+            }
+          }
+          const ratio = (qty - lower.qty) / (upper.qty - lower.qty);
+          baseTotal = Math.round(lower.price + ratio * (upper.price - lower.price));
+          rateNote = `Custom (${lower.qty.toLocaleString("id-ID")} [${formatRp(lower.price)}] – ${upper.qty.toLocaleString("id-ID")} [${formatRp(upper.price)}])`;
+        }
+      }
+
+      const discountAmount = isNewUser ? Math.round(baseTotal * 0.05) : 0;
+      const finalTotal = Math.max(0, baseTotal - discountAmount);
+      const bonusQty = qty > 0 ? Math.max(10, Math.round(qty * 0.1)) : 0;
+
+      document.getElementById("totalPriceText").textContent = formatRp(finalTotal);
+      document.getElementById("promoNoteText").textContent = isNewUser
+        ? `Diskon 5% User Baru (-${formatRp(discountAmount)}) • Bonus +${bonusQty.toLocaleString("id-ID")} ${svc.unit}`
+        : `Bonus Lebih Tiap Pembelian (+${bonusQty.toLocaleString("id-ID")} ${svc.unit})`;
+      document.getElementById("rateInfoText").textContent = rateNote;
+
+      return { svc, qty, baseTotal, discountAmount, total: finalTotal, bonusQty };
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        document.getElementById("authMenuLink").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "flex";
+
+        const userRef = ref(db, `users/${user.uid}`);
+        const snapInit = await get(userRef);
+        const isDevEmail = DEVELOPER_EMAILS.includes((user.email || "").toLowerCase());
+
+        if (!snapInit.exists()) {
+          await set(userRef, {
+            username: user.email.split("@")[0],
+            email: user.email,
+            saldo: 0,
+            role: isDevEmail ? "developer" : "member",
+            createdAt: new Date().toISOString()
+          });
+        } else if (isDevEmail && snapInit.val().role !== "developer") {
+          await update(userRef, { role: "developer" });
+        }
+
+        const ordersSnap = await get(ref(db, `orders/${user.uid}`));
+        isNewUser = !ordersSnap.exists();
+        calculateTotal();
+
+        onValue(userRef, (snap) => {
+          const val = snap.val() || {};
+          const resolvedRole = isDevEmail ? "developer" : (VALID_ROLES.includes(val.role) ? val.role : "member");
+          userRole = resolvedRole;
+
+          userData = {
+            username: val.username || user.email.split("@")[0],
+            email: user.email,
+            saldo: Number(val.saldo || 0),
+            role: resolvedRole,
+            freeClaim: val.freeClaim || null
+          };
+
+          if (userData.freeClaim && userData.freeClaim.orderId) {
+            isNewUser = false;
+            calculateTotal();
+          }
+
+          updateNewUserClaimUI();
+
+          document.getElementById("devRoleMenuBtn").style.display = isDeveloper() ? "flex" : "none";
+          document.getElementById("saldoDisplay").textContent = formatRp(userData.saldo);
+          document.getElementById("orderSaldoText").textContent = formatRp(userData.saldo);
+          document.getElementById("userGreeting").innerHTML =
+            `Halo, <strong style="color:#34d399;">${userData.username}</strong> ${renderRoleBadge(userData.role)}`;
+
+          document.getElementById("profilContent").innerHTML = `
+            <div><strong>Username:</strong> ${userData.username}</div>
+            <div><strong>Email:</strong> ${userData.email}</div>
+            <div><strong>Role Akun:</strong> ${renderRoleBadge(userData.role)}</div>
+            <div><strong>Status Promo User Baru:</strong> ${isNewUser ? '<span style="color:#34d399;">Diskon 5% &amp; Claim Gratis Aktif</span>' : 'Sudah Pernah Order / Claim'}</div>
+            <div><strong>Saldo Tersedia:</strong> <span style="color:#34d399;">${formatRp(userData.saldo)}</span></div>
+            <div><strong>UID:</strong> <span style="font-size:11px; color:var(--muted);">${user.uid}</span></div>
+          `;
+
+          listenOrderHistory(user.uid);
+          initLiveChat();
+        }, () => {});
+      } else {
+        userRole = "member";
+        isNewUser = true;
+        userData = { saldo: 0, username: "Tamu", email: "-", role: "member", freeClaim: null };
+        updateNewUserClaimUI();
+        calculateTotal();
+        document.getElementById("devRoleMenuBtn").style.display = "none";
+        document.getElementById("orderHistoryList").innerHTML = "Silakan login untuk melihat history order Anda.";
+        document.getElementById("userGreeting").innerHTML = `Status: <strong style="color:#fbbf24;">Belum Login</strong>`;
+        document.getElementById("profilContent").innerHTML = `
+          <p style="margin-bottom:12px;">Anda belum login. Silakan login atau daftar akun terlebih dahulu.</p>
+          <a href="login.html" class="btn btn-primary" style="width:100%;">Login / Daftar Sekarang</a>
+        `;
+      }
+    });
+
+    window.logoutUser = async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    };
+
+    window.processOrder = async (method) => {
+      if (!currentUser) {
+        alert("Anda harus Login atau Daftar terlebih dahulu sebelum melakukan order!");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const target = document.getElementById("targetInput").value.trim();
+      const { svc, qty, discountAmount, total, bonusQty } = calculateTotal();
+
+      if (qty < 100) {
+        alert("Masukkan jumlah quantity minimal 100!");
+        return;
+      }
+      if (!target) {
+        alert("Masukkan username atau link target terlebih dahulu!");
+        return;
+      }
+
+      const orderId = "ORD-" + Date.now().toString().slice(-6);
+
+      if (method === "saldo") {
+        if (userData.saldo < total) {
+          alert(`Saldo tidak mencukupi! Total: ${formatRp(total)}, Saldo Anda: ${formatRp(userData.saldo)}. Silakan isi deposit terlebih dahulu.`);
+          window.location.href = "deposit.html";
+          return;
+        }
+
+        const newSaldo = userData.saldo - total;
+        await update(ref(db, `users/${currentUser.uid}`), { saldo: newSaldo });
+        await push(ref(db, `orders/${currentUser.uid}`), {
+          orderId,
+          userEmail: userData.email,
+          service: svc.name,
+          qty,
+          bonusQty,
+          discountAmount,
+          unit: svc.unit,
+          target,
+          total,
+          refunded: false,
+          roleAtOrder: userRole,
+          method: "Saldo Akun",
+          status: "pending",
+          createdAt: new Date().toISOString()
+        });
+
+        isNewUser = false;
+        updateNewUserClaimUI();
+        calculateTotal();
+        await runTransaction(ref(db, "stats/totalTx"), (cur) => (cur || 6945) + 1).catch(() => {});
+
+        alert(`Order berhasil dibuat (status: pending)!\nID Order: ${orderId}\nHarga Order: ${formatRp(total)}\nSisa Saldo: ${formatRp(newSaldo)}`);
+      } else {
+        await push(ref(db, `orders/${currentUser.uid}`), {
+          orderId,
+          userEmail: userData.email,
+          service: svc.name,
+          qty,
+          bonusQty,
+          discountAmount,
+          unit: svc.unit,
+          target,
+          total,
+          refunded: false,
+          roleAtOrder: userRole,
+          method: "Instagram (@maulzcy.pusat.layanan.digital)",
+          status: "pending",
+          createdAt: new Date().toISOString()
+        });
+
+        isNewUser = false;
+        updateNewUserClaimUI();
+        calculateTotal();
+
+        const formatInfo = `ID Order: ${orderId} | Akun: ${userData.email} | Layanan: ${svc.name} | Qty: ${qty.toLocaleString("id-ID")} (+bonus ${bonusQty}) ${svc.unit} | Target: ${target} | Harga Order: ${formatRp(total)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(formatInfo).catch(() => {});
+        }
+        alert(`Order tercatat di history (status: pending) & format disalin ke clipboard:\n${formatInfo}\n\nAnda akan diarahkan ke Instagram @maulzcy.pusat.layanan.digital.`);
+        window.open("https://www.instagram.com/maulzcy.pusat.layanan.digital/", "_blank", "noopener,noreferrer");
+      }
+    };
+
+    let localLiveUsers = 5852;
+    let localLiveTx = 6945;
+
+    function renderLiveStatsDisplay() {
+      const uEl = document.getElementById("totalUsersVal");
+      const tEl = document.getElementById("totalTxVal");
+      if (uEl) uEl.textContent = Number(localLiveUsers).toLocaleString("id-ID");
+      if (tEl) tEl.textContent = Number(localLiveTx).toLocaleString("id-ID");
+    }
+
+    function initAutoStats() {
+      const statsRef = ref(db, "stats");
+
+      onValue(statsRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.val() || {};
+          const dbUsers = Number(data.totalUsers);
+          const dbTx = Number(data.totalTx);
+          if (!Number.isNaN(dbUsers) && dbUsers > 0) {
+            localLiveUsers = Math.max(localLiveUsers, dbUsers);
+          }
+          if (!Number.isNaN(dbTx) && dbTx > 0) {
+            localLiveTx = Math.max(localLiveTx, dbTx);
+          }
+        }
+        renderLiveStatsDisplay();
+      }, () => {
+        renderLiveStatsDisplay();
+      });
+
+      const tickLiveStats = async () => {
+        // Tambah secara random (0 s.d. 30) untuk masing-masing Total User & Total Transaksi
+        const addUsers = Math.floor(Math.random() * 31); // 0 s.d. 30
+        const addTx = Math.floor(Math.random() * 31);    // 0 s.d. 30
+
+        localLiveUsers += addUsers;
+        localLiveTx += addTx;
+        renderLiveStatsDisplay();
+
+        // Jika user login, sinkronkan juga ke Firebase Realtime Database agar semua user melihat update yang sama
+        if (auth.currentUser && (addUsers > 0 || addTx > 0)) {
+          try {
+            await runTransaction(ref(db, "stats/totalUsers"), (cur) => {
+              const base = Number(cur) || localLiveUsers;
+              return Math.max(base, localLiveUsers);
+            });
+            await runTransaction(ref(db, "stats/totalTx"), (cur) => {
+              const base = Number(cur) || localLiveTx;
+              return Math.max(base, localLiveTx);
+            });
+          } catch (_) {}
+        }
+      };
+
+      if (statsTimerId) clearTimeout(statsTimerId);
+
+      // Jadwalkan interval acak antara 10 detik (10000 ms) s.d. 15 detik (15000 ms)
+      const scheduleNextTick = () => {
+        const randomDelayMs = (Math.floor(Math.random() * 6) + 10) * 1000; // 10000..15000 ms
+        statsTimerId = setTimeout(async () => {
+          await tickLiveStats();
+          scheduleNextTick();
+        }, randomDelayMs);
+      };
+
+      renderLiveStatsDisplay();
+      scheduleNextTick();
+    }
+
+    const RANDOM_NAMES_LOWERCASE = [
+      "andi pratama","budi santoso","citra lestari","dimas saputra","eka putri","fajar nugroho","gita permata","hendra wijaya","indah sari","joko susilo",
+      "kartika dewi","lukman hakim","maya angraini","nanda pratama","oktavia ramadhani","putra maulana","qori aulia","rizky febrian","siti nurhaliza","taufik hidayat",
+      "ulfa khairunnisa","vino bastian","wulan guritno","xaverius aditya","yuni shara","zulfikar ali","aditya permana","bayu segara","cahya kamila","deni setiawan",
+      "elsa novita","farhan akbar","galih ginanjar","haniifah rahma","irfan bachdim","julia perez","kevin sanjaya","lina marlina","muhammad iqbal","nadia vega",
+      "oscar lawalata","pandu pragiwaksono","queenza azzahra","rendy pangalila","shinta naomi","teguh prakoso","umar bakri","verrel bramasta","winda viska","yoga pratama",
+      "zahra salsabila","bagas kara","chika jessica","dika pratama","erika carlina","ferry irawan","gilang dirga","hasna muthia","ilham ramadhan","jessica mila",
+      "kurniawan dwi","larasati putri","melisa grace","nikita mirzani","opick tombo","prilly latuconsina","raffi ahmad","syahrini fatimah","tarra budiman","usman harun",
+      "vicky prasetyo","wahyu hidayat","yanto basna","zaskia gotik","arif muhammad","bella shofie","cinta laura","deddy corbuzier","erni johan","fadil jaidi",
+      "gisella anastasia","habibie ainun","ivan gunawan","jeni rahman","keanu agl","luna maya","marshanda putri","nagita slavina","olga syahputra","putri marino",
+      "reza rahadian","sule prikitiw","titi kamal","uus komika","via vallen","widi mulia","yayan ruhian","zainudin mz","aldy maldini","bastian steel"
+    ];
+
+    const SERVICE_DESCRIPTIONS = [
+      "baru saja order 1.000 instagram followers aktif, dapat diskon 5% user baru & bonus lebih!",
+      "baru saja order 500 followers untuk optimasi saluran bisnis, aman & dapat bonus ekstra!",
+      "baru saja order 1.000 tiktok followers permanen, kualitas bagus & dapat bonus lebih!",
+      "baru saja order 300 youtube subscriber monetisasi, masuk bertahap & dapat bonus lebih!",
+      "baru saja order 1.000 likes ig/tt/fb/yt untuk postingan promosi, langsung masuk & ada bonus!",
+      "baru saja order 500 shopee followers untuk meningkatkan kepercayaan toko online, mantap!",
+      "baru saja order 1.000 telegram channel subscribers, proses cepat & dapat bonus lebih!",
+      "baru saja order 500 facebook followers halaman bisnis, layanan memuaskan & dapat bonus!",
+      "baru saja order 300 linkedin followers profesional untuk personal branding, sukses masuk!",
+      "baru saja order 500 twitter followers untuk akun komunitas, proses lancar & dapat bonus!"
+    ];
+
+    function startTestimonialNotifications() {
+      const toast = document.getElementById("testiToast");
+      const showNext = () => {
+        const name = RANDOM_NAMES_LOWERCASE[Math.floor(Math.random() * RANDOM_NAMES_LOWERCASE.length)];
+        const desc = SERVICE_DESCRIPTIONS[Math.floor(Math.random() * SERVICE_DESCRIPTIONS.length)];
+        document.getElementById("testiAvatar").textContent = name.charAt(0);
+        document.getElementById("testiName").textContent = name;
+        document.getElementById("testiDesc").textContent = desc;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 5000);
+      };
+      setTimeout(showNext, 3500);
+      setInterval(showNext, 11000);
+    }
+
+
+    // ==================== FITUR REAL-TIME CHAT ANTAR USER ====================
+    let replyingToMessage = null;
+    let initialChatLoaded = false;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatChatTime(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    window.scrollToLiveChat = () => {
+      const badge = document.getElementById("chatUnreadBadge");
+      if (badge) badge.classList.remove("show");
+      const sec = document.getElementById("liveChatSection");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      const inp = document.getElementById("chatMessageInput");
+      if (inp) setTimeout(() => inp.focus(), 400);
+    };
+
+    window.setChatReply = (msgKey, senderName, textPreview) => {
+      replyingToMessage = {
+        key: msgKey,
+        sender: senderName,
+        text: textPreview
+      };
+      document.getElementById("replyTargetName").textContent = senderName;
+      document.getElementById("replyTargetText").textContent = textPreview;
+      document.getElementById("chatReplyPreview").classList.add("active");
+      document.getElementById("chatMessageInput").focus();
+    };
+
+    window.cancelChatReply = () => {
+      replyingToMessage = null;
+      document.getElementById("chatReplyPreview").classList.remove("active");
+    };
+
+    window.deleteChatMessage = async (msgKey) => {
+      if (!currentUser) return;
+      if (!confirm("Hapus pesan chat ini?")) return;
+      try {
+        await set(ref(db, `chats/global/${msgKey}`), null);
+      } catch (err) {
+        alert("Gagal menghapus pesan: " + (err?.message || "Akses ditolak."));
+      }
+    };
+
+    window.sendChatMessage = async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        alert("Silakan Login atau Daftar terlebih dahulu agar bisa mengirim pesan chat!");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const inputEl = document.getElementById("chatMessageInput");
+      const sendBtn = document.getElementById("chatSendBtn");
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      sendBtn.disabled = true;
+      try {
+        const senderName = userData.username || currentUser.email.split("@")[0];
+        const payload = {
+          uid: currentUser.uid,
+          sender: senderName,
+          role: userRole || "member",
+          text,
+          createdAt: new Date().toISOString()
+        };
+
+        if (replyingToMessage) {
+          payload.replyTo = {
+            key: replyingToMessage.key,
+            sender: replyingToMessage.sender,
+            text: replyingToMessage.text.slice(0, 120)
+          };
+        }
+
+        await push(ref(db, "chats/global"), payload);
+        inputEl.value = "";
+        cancelChatReply();
+      } catch (err) {
+        alert("Gagal mengirim pesan: " + (err?.message || "Periksa koneksi / rules database."));
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }
+    };
+
+    function initLiveChat() {
+      const box = document.getElementById("chatMessagesBox");
+      const chatRef = ref(db, "chats/global");
+
+      onValue(chatRef, (snap) => {
+        if (!snap.exists()) {
+          box.innerHTML = `<div class="chat-empty">Belum ada pesan. Jadilah yang pertama menyapa user lain!</div>`;
+          initialChatLoaded = true;
+          return;
+        }
+
+        const allEntries = Object.entries(snap.val())
+          .map(([key, val]) => ({ key, ...val }))
+          .sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0))
+          .slice(-80);
+
+        const wasNearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+
+        box.innerHTML = allEntries.map((m) => {
+          const isMine = currentUser && m.uid === currentUser.uid;
+          const senderSafe = escapeHtml(m.sender || "User");
+          const textSafe = escapeHtml(m.text || "");
+          const roleBadge = renderRoleBadge(m.role || "member");
+          const timeStr = formatChatTime(m.createdAt);
+          const canDelete = isMine || canManageStaffFeatures();
+
+          const replyHtml = m.replyTo ? `
+            <div class="chat-reply-quote">
+              <strong><i class="fa-solid fa-reply"></i> Membalas ${escapeHtml(m.replyTo.sender || "User")}</strong>
+              <span>${escapeHtml(m.replyTo.text || "")}</span>
+            </div>
+          ` : "";
+
+          const encodedSender = encodeURIComponent(m.sender || "User");
+          const encodedText = encodeURIComponent((m.text || "").slice(0, 90));
+
+          return `
+            <div class="chat-msg-row ${isMine ? "mine" : ""}">
+              <div class="chat-msg-meta">
+                <span class="chat-sender">${senderSafe}</span>
+                ${roleBadge}
+                <span>${timeStr}</span>
+              </div>
+              <div class="chat-bubble">
+                ${replyHtml}
+                <div>${textSafe}</div>
+              </div>
+              <div class="chat-actions-inline">
+                <button type="button" class="chat-reply-btn" onclick="setChatReply('${m.key}', decodeURIComponent('${encodedSender}'), decodeURIComponent('${encodedText}'))">
+                  <i class="fa-solid fa-reply"></i> Balas
+                </button>
+                ${canDelete ? `<button type="button" class="chat-del-btn" onclick="deleteChatMessage('${m.key}')">Hapus</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        if (!initialChatLoaded || wasNearBottom) {
+          box.scrollTop = box.scrollHeight;
+        } else {
+          const badge = document.getElementById("chatUnreadBadge");
+          if (badge) badge.classList.add("show");
+        }
+        initialChatLoaded = true;
+      }, (err) => {
+        box.innerHTML = `<div class="chat-empty">Tidak dapat memuat chat (${escapeHtml(err?.message || "cek akses database")}).</div>`;
+      });
+    }
+
+    initKpopNotice();
+    initLiveChat();
+    initPricelist();
+    initAutoStats();
+    startTestimonialNotifications();
+  </script>
+
+  <script>
+    function openWelcomeNotice() {
+      document.getElementById("drawerOverlay").classList.remove("active");
+      document.getElementById("welcomeNoticeModal").classList.add("active");
+    }
+    function closeWelcomeNotice() {
+      document.getElementById("welcomeNoticeModal").classList.remove("active");
+    }
+    function toggleDrawer() {
+      document.getElementById("drawerOverlay").classList.toggle("active");
+    }
+    function openModal(id) {
+      document.getElementById("drawerOverlay").classList.remove("active");
+      document.getElementById(id).classList.add("active");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+  </script>
+</body>
+</html>

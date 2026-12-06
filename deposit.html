@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deposit Saldo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #1b0d2e 0%, #07070c 60%);
+      color: #f3f4f6; min-height: 100vh; padding: 16px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0 20px; border-bottom: 1px solid #25253a; margin-bottom: 20px;
+    }
+    .topbar a { color: #f3f4f6; text-decoration: none; font-size: 13px; }
+    .card {
+      background: #10101a; border: 1px solid #25253a; border-radius: 16px;
+      padding: 20px; margin-bottom: 16px;
+    }
+    .saldo-banner {
+      background: linear-gradient(135deg, #ff2e55, #7c3aed);
+      border-radius: 14px; padding: 18px; margin-bottom: 18px;
+    }
+    .quick-amounts {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px;
+    }
+    .amt-btn {
+      background: #161624; border: 1px solid #25253a; color: #fff;
+      padding: 10px; border-radius: 10px; font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    .amt-btn:hover { border-color: #ff2e55; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 5px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 13px; background: #161624; border: 1px solid #25253a;
+      border-radius: 10px; color: #fff; font-size: 13px; outline: none;
+    }
+    .summary-box {
+      background: #0b0b13; border: 1px dashed #7c3aed; border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 12px; line-height: 1.75;
+    }
+    .summary-row { display: flex; justify-content: space-between; }
+    .summary-total {
+      border-top: 1px solid #25253a; margin-top: 6px; padding-top: 6px;
+      font-size: 14px; font-weight: 800; color: #34d399;
+    }
+    .btn-ig {
+      width: 100%; padding: 13px; border: none; border-radius: 11px;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-ig:hover { opacity: 0.94; }
+    .dep-item {
+      padding: 12px 10px; border-bottom: 1px solid #25253a; font-size: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .dep-item:last-child { border-bottom: none; }
+
+    .admin-card {
+      background: #120e1f; border: 1px solid #7c3aed; border-radius: 16px;
+      padding: 20px; margin-bottom: 18px; display: none;
+      box-shadow: 0 0 25px rgba(124, 58, 237, 0.2);
+    }
+    .admin-badge {
+      display: inline-block; background: rgba(124, 58, 237, 0.25); color: #c4b5fd;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-bottom: 10px;
+    }
+    .action-btns { display: flex; gap: 8px; }
+    .btn-accept {
+      background: #16a34a; color: #fff; border: none; padding: 7px 12px;
+      border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-reject {
+      background: #dc2626; color: #fff; border: none; padding: 7px 12px;
+      border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .status-tag { font-weight: 700; }
+    .st-pending { color: #fbbf24; }
+    .st-accepted { color: #34d399; }
+    .st-rejected { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+      <strong>Deposit Saldo</strong>
+      <a href="riwayat.html">Riwayat</a>
+    </div>
+
+    <div class="admin-card" id="adminPanel">
+      <div class="admin-badge"><i class="fa-solid fa-shield-halved"></i> MODE ADMIN / DEVELOPER AKTIF</div>
+      <h3 style="font-size:15px; margin-bottom:10px;">Kelola Pengajuan Deposit User</h3>
+      <div id="adminDepositList" style="font-size:12px; color:#9ca3af;">Memuat daftar deposit user...</div>
+    </div>
+
+    <div class="saldo-banner">
+      <div style="font-size:12px; opacity:0.9;">Saldo Aktif Anda</div>
+      <div style="font-size:26px; font-weight:800;" id="currentSaldo">Rp 0</div>
+      <div style="font-size:11px; margin-top:4px;" id="userEmailLabel">Memuat akun...</div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px; margin-bottom:10px;">Ajukan Deposit Saldo</h3>
+      <div class="quick-amounts">
+        <button type="button" class="amt-btn" onclick="setAmt(5000)">Rp 5.000</button>
+        <button type="button" class="amt-btn" onclick="setAmt(10000)">Rp 10.000</button>
+        <button type="button" class="amt-btn" onclick="setAmt(25000)">Rp 25.000</button>
+        <button type="button" class="amt-btn" onclick="setAmt(50000)">Rp 50.000</button>
+        <button type="button" class="amt-btn" onclick="setAmt(100000)">Rp 100.000</button>
+        <button type="button" class="amt-btn" onclick="setAmt(200000)">Rp 200.000</button>
+      </div>
+
+      <form onsubmit="submitDeposit(event)">
+        <div class="form-group">
+          <label>Nominal Deposit (Rp)</label>
+          <input type="number" id="depAmount" min="2000" value="5000" oninput="updateDepositSummary()" required placeholder="Minimal Rp 2.000" />
+        </div>
+        <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <select id="depMethod" onchange="updateDepositSummary()">
+            <option value="QRIS All Payment">QRIS All Payment</option>
+            <option value="DANA">DANA</option>
+            <option value="GoPay / OVO / ShopeePay">GoPay / OVO / ShopeePay</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Nominal Deposit:</span>
+            <strong id="sumDeposit">Rp 5.000</strong>
+          </div>
+          <div class="summary-row">
+            <span>Biaya Admin (Rp 30 – Rp 120):</span>
+            <strong id="sumAdmin" style="color:#fbbf24;">Rp 30</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total Nominal Dibayar:</span>
+            <span id="sumTotal">Rp 5.030</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-ig">
+          <i class="fa-brands fa-instagram"></i> Ajukan &amp; Konfirmasi via Instagram
+        </button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14px; margin-bottom:10px;">Riwayat Pengajuan Deposit Anda</h3>
+      <div id="depositList" style="color:#9ca3af; font-size:12px;">Belum ada riwayat deposit.</div>
+    </div>
+  </div>
+
+  <script>
+    const formatNum = (n) => Math.round(Number(n || 0)).toLocaleString("id-ID");
+    const formatRp = (n) => "Rp " + formatNum(n);
+
+    function calcAdminFee(depositAmount) {
+      const amt = Math.max(0, Number(depositAmount) || 0);
+      if (amt <= 0) return 0;
+      if (amt <= 5000) return 30;
+      if (amt <= 15000) return 45;
+      if (amt <= 30000) return 60;
+      if (amt <= 50000) return 80;
+      if (amt <= 100000) return 100;
+      return 120;
+    }
+
+    function buildDepositFormat({ userId, username, email, amount, adminFee, totalNominal, method }) {
+      return [
+        "HALO OWNER MAULZCY SAYA INGIN DEPOSIT SALDO",
+        `ID AKUN : ${userId}`,
+        `USERNAME : ${username}`,
+        `GMAIL : ${email}`,
+        `NOMINAL : Rp ${formatNum(amount)} + Admin Rp ${formatNum(adminFee)} (Total: Rp ${formatNum(totalNominal)})`,
+        `PAYMENT : ${method}`
+      ].join("\n");
+    }
+
+    function updateDepositSummary() {
+      const dep = Math.max(0, parseInt(document.getElementById("depAmount").value) || 0);
+      const admin = calcAdminFee(dep);
+      const total = dep + admin;
+      document.getElementById("sumDeposit").textContent = formatRp(dep);
+      document.getElementById("sumAdmin").textContent = formatRp(admin);
+      document.getElementById("sumTotal").textContent = formatRp(total);
+    }
+
+    function setAmt(v) {
+      document.getElementById("depAmount").value = v;
+      updateDepositSummary();
+    }
+
+    updateDepositSummary();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, push, onValue, update, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9mUuK5Wyw2DCrtbqN9PoToQ4SdQ5WZvc",
+      authDomain: "maulz-store.firebaseapp.com",
+      databaseURL: "https://maulz-store-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulz-store",
+      storageBucket: "maulz-store.firebasestorage.app",
+      messagingSenderId: "327863876548",
+      appId: "1:327863876548:web:4efadf1f8ad9f06a3b0291"
+    };
+
+    const DEVELOPER_EMAILS = ["maulanasidik9709@gmail.com", "maulzboys@gmail.com"];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let currentUser = null;
+    let isStaff = false;
+
+    function statusClass(st) {
+      if (st === "Diterima") return "st-accepted";
+      if (st === "Ditolak") return "st-rejected";
+      return "st-pending";
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        alert("Silakan login terlebih dahulu untuk melakukan deposit!");
+        window.location.href = "login.html";
+        return;
+      }
+      currentUser = user;
+      window.currentAccountUsername = user.email ? user.email.split("@")[0] : "User";
+      document.getElementById("userEmailLabel").textContent = `${window.currentAccountUsername} • ${user.email} (ID: ${user.uid})`;
+
+      const userSnap = await get(ref(db, `users/${user.uid}`));
+      const userVal = userSnap.val() || {};
+      if (userVal.username) {
+        window.currentAccountUsername = userVal.username;
+        document.getElementById("userEmailLabel").textContent = `${window.currentAccountUsername} • ${user.email} (ID: ${user.uid})`;
+      }
+      const roleVal = userVal.role;
+      isStaff = roleVal === "admin" || roleVal === "developer" || DEVELOPER_EMAILS.includes((user.email || "").toLowerCase());
+
+      if (isStaff) {
+        document.getElementById("adminPanel").style.display = "block";
+        listenAllDepositsForStaff();
+      }
+
+      onValue(ref(db, `users/${user.uid}/saldo`), (snap) => {
+        document.getElementById("currentSaldo").textContent = formatRp(snap.val() || 0);
+      }, () => {});
+
+      onValue(ref(db, `deposits/${user.uid}`), (snap) => {
+        const list = document.getElementById("depositList");
+        if (!snap.exists()) {
+          list.innerHTML = "Belum ada riwayat deposit.";
+          return;
+        }
+        const items = Object.values(snap.val()).reverse();
+        list.innerHTML = items.map(d => {
+          const totalBayar = Number(d.totalNominal ?? (Number(d.amount || 0) + Number(d.adminFee || 0)));
+          return `
+            <div class="dep-item">
+              <div>
+                <strong style="color:#fff;">Total: ${formatRp(totalBayar)}</strong>
+                <div style="color:#9ca3af;">Deposit ${formatRp(d.amount)} + Admin ${formatRp(d.adminFee || 0)} • ${d.method} • ${d.depositId}</div>
+              </div>
+              <span class="status-tag ${statusClass(d.status)}">${d.status}</span>
+            </div>
+          `;
+        }).join("");
+      }, () => {});
+    });
+
+    function listenAllDepositsForStaff() {
+      onValue(ref(db, "deposits"), (snap) => {
+        const container = document.getElementById("adminDepositList");
+        if (!snap.exists()) {
+          container.innerHTML = "Belum ada pengajuan deposit dari user.";
+          return;
+        }
+
+        const allData = snap.val();
+        const rows = [];
+
+        Object.entries(allData).forEach(([uid, userDeps]) => {
+          Object.entries(userDeps).forEach(([depKey, dep]) => {
+            rows.push({ uid, depKey, ...dep });
+          });
+        });
+
+        rows.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+        container.innerHTML = rows.map(item => {
+          const isPending = item.status === "Menunggu Pembayaran" || item.status === "Pending";
+          const totalBayar = Number(item.totalNominal ?? (Number(item.amount || 0) + Number(item.adminFee || 0)));
+          return `
+            <div class="dep-item">
+              <div>
+                <div style="color:#fff; font-weight:700;">
+                  ${item.userEmail || item.uid} — <span style="color:#34d399;">Saldo: ${formatRp(item.amount)}</span> (Total Bayar: ${formatRp(totalBayar)})
+                </div>
+                <div style="color:#9ca3af;">
+                  ${item.depositId} • Admin: ${formatRp(item.adminFee || 0)} • ${item.method} • Status: <span class="status-tag ${statusClass(item.status)}">${item.status}</span>
+                </div>
+              </div>
+              ${isPending ? `
+                <div class="action-btns">
+                  <button class="btn-accept" onclick="handleDepositDecision('${item.uid}', '${item.depKey}', ${Number(item.amount)}, 'Diterima')">
+                    <i class="fa-solid fa-check"></i> Terima
+                  </button>
+                  <button class="btn-reject" onclick="handleDepositDecision('${item.uid}', '${item.depKey}', ${Number(item.amount)}, 'Ditolak')">
+                    <i class="fa-solid fa-xmark"></i> Tolak
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      }, () => {});
+    }
+
+    window.handleDepositDecision = async (uid, depKey, amount, decision) => {
+      if (!isStaff) {
+        alert("Akses ditolak! Hanya admin atau developer yang dapat memproses deposit.");
+        return;
+      }
+
+      const depRef = ref(db, `deposits/${uid}/${depKey}`);
+      const depSnap = await get(depRef);
+      if (!depSnap.exists()) return;
+
+      const currentDep = depSnap.val();
+      if (currentDep.status !== "Menunggu Pembayaran" && currentDep.status !== "Pending") {
+        alert(`Deposit ini sudah diproses dengan status: ${currentDep.status}`);
+        return;
+      }
+
+      if (decision === "Diterima") {
+        const userSaldoRef = ref(db, `users/${uid}/saldo`);
+        const saldoSnap = await get(userSaldoRef);
+        const oldSaldo = Number(saldoSnap.val() || 0);
+        await update(ref(db, `users/${uid}`), { saldo: oldSaldo + amount });
+        await update(depRef, {
+          status: "Diterima",
+          processedAt: new Date().toISOString(),
+          processedBy: currentUser.email
+        });
+        alert(`Deposit ${formatRp(amount)} DITERIMA! Saldo user sudah ditambahkan.`);
+      } else {
+        await update(depRef, {
+          status: "Ditolak",
+          processedAt: new Date().toISOString(),
+          processedBy: currentUser.email
+        });
+        alert(`Deposit ${formatRp(amount)} DITOLAK.`);
+      }
+    };
+
+    window.submitDeposit = async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const amount = parseInt(document.getElementById("depAmount").value);
+      const adminFee = calcAdminFee(amount);
+      const totalNominal = amount + adminFee;
+      const method = document.getElementById("depMethod").value;
+      const depositId = "DEP-" + Date.now().toString().slice(-6);
+
+      const accountUsername = window.currentAccountUsername || currentUser.email.split("@")[0];
+
+      await push(ref(db, `deposits/${currentUser.uid}`), {
+        depositId,
+        userId: currentUser.uid,
+        username: accountUsername,
+        userEmail: currentUser.email,
+        amount,
+        adminFee,
+        totalNominal,
+        method,
+        channel: "Instagram (@maulzcy.pusat.digital.instan)",
+        status: "Menunggu Pembayaran",
+        createdAt: new Date().toISOString()
+      });
+
+      const exactFormat = buildDepositFormat({
+        userId: currentUser.uid,
+        username: accountUsername,
+        email: currentUser.email,
+        amount,
+        adminFee,
+        totalNominal,
+        method
+      });
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(exactFormat).catch(() => {});
+      }
+
+      alert(`Format deposit disalin otomatis ke clipboard:\n\n${exactFormat}\n\nSilakan paste (tempel) ke DM Instagram @maulzcy.pusat.layanan.digital.`);
+      window.open("https://www.instagram.com/maulzcy.pusat.layanan.digital", "_blank", "noopener,noreferrer");
+    };
+  </script>
+</body>
+</html>
